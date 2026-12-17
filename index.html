@@ -22,9 +22,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "LEONTIEVA", "url": "https://leontieva.media", "email": "pr@leontieva-media.ru", "founder": {"@type": "Person", "name": "Елена Леонтьева"}, "areaServed": "RU", "telephone": "+79689103319"}</script>
 <meta name="theme-color" content="#061426">
-<link rel="stylesheet" href="/assets/new-year-2027.css?v=20261217-5">
-<script src="/assets/new-year-2027.js?v=20261217-5"></script>
+<link rel="stylesheet" href="/assets/new-year-2027.css?v=20261217-6">
+<script src="/assets/new-year-2027.js?v=20261217-6"></script>
 <link rel="stylesheet" href="/assets/edition.css?v=20261217-3">
+<link rel="stylesheet" href="/assets/radio-1938.css?v=1">
+<script defer src="/assets/radio-1938.js?v=1"></script>
 </head>
 <body class="edition">
 <a class="skip-link" href="#main-content">К содержанию</a>
@@ -38,7 +40,10 @@
     <a href="#contact" class="mobile-contact">Написать Елене ↗</a>
   </nav>
   <a class="header-cta" href="#contact">Написать Елене <span aria-hidden="true">↗</span></a>
-  <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>Меню <i aria-hidden="true"></i></button>
+  <button type="button" data-radio hidden class="radio-toggle" aria-label="Включить музыку" title="Включить музыку">
+    <span aria-hidden="true">▶</span><span>Музыка</span>
+  </button>
+  <button class="menu-toggle" aria-label="Меню" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>Меню <i aria-hidden="true"></i></button>
 </header>
 <main id="main-content">
   <section class="cover" id="top" aria-labelledby="cover-title">
@@ -100,7 +105,7 @@
 
   <section id="start" class="studio" aria-labelledby="studio-title">
     <figure id="result">
-      <img src="/elena-production-v4.jpg" alt="Елена Леонтьева перед телекамерами во время записи" width="2048" height="1536" loading="lazy">
+      <img src="/elena-production-v4.jpg" data-holiday="/assets/elena-studio-1938.webp" data-holiday-alt="Елена Леонтьева у микрофона и кинокамеры. Новогодняя стилизация в духе 1930-х" data-holiday-caption="Новогодний эфир · Стилизация под 1930-е" alt="Елена Леонтьева перед телекамерами во время записи" width="2048" height="1536" loading="lazy">
       <figcaption>Елена Леонтьева на съёмке</figcaption>
     </figure>
     <div>
@@ -132,6 +137,118 @@
     </div>
   </section>
 
+  <section id="relay" class="relay" aria-labelledby="relay-title" hidden>
+    <div class="broadcast">
+      <div class="broadcast-copy">
+        <p class="broadcast-label">Новогодняя эстафета</p>
+        <h2 id="relay-title" tabindex="-1">Передайте <em>микрофон</em></h2>
+        <p>Выберите пожелание. Автомобиль доставит его в&nbsp;студию, а&nbsp;вы получите открытку для&nbsp;друзей или&nbsp;коллег.</p>
+        <div class="wishes" role="group" aria-label="Выберите пожелание и запустите автомобиль">
+          <button type="button" data-wish="meetings">Важных встреч</button>
+          <button type="button" data-wish="ideas">Смелых идей</button>
+          <button type="button" data-wish="voice">Быть услышанным</button>
+        </div>
+      </div>
+      <div class="street">
+        <div class="skyline" aria-hidden="true"><i></i></div>
+        <div class="road" aria-hidden="true"></div>
+        <button type="button" class="motor" aria-label="Запустить автомобиль с пожеланием" title="Поехать в студию">
+          <svg class="lmcar" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 436 152" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lmcar-enamel" x1="0" y1="0" x2=".08" y2="1">
+      <stop stop-color="#f2b378"/><stop offset=".08" stop-color="#a73e33"/><stop offset=".24" stop-color="#631224"/>
+      <stop offset=".38" stop-color="#c56042"/><stop offset=".45" stop-color="#881b2b"/><stop offset=".63" stop-color="#68132a"/>
+      <stop offset=".88" stop-color="#410c20"/><stop offset="1" stop-color="#170e1c"/>
+    </linearGradient>
+    <linearGradient id="lmcar-wing" x1="0" y1="0" x2=".12" y2="1">
+      <stop stop-color="#f3aa74"/><stop offset=".1" stop-color="#b74433"/><stop offset=".27" stop-color="#961c2c"/>
+      <stop offset=".58" stop-color="#671228"/><stop offset=".88" stop-color="#3e0d1b"/><stop offset="1" stop-color="#170d1e"/>
+    </linearGradient>
+    <linearGradient id="lmcar-metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f1c48a"/><stop offset=".28" stop-color="#fff6d0"/><stop offset=".47" stop-color="#d2a26b"/>
+      <stop offset=".56" stop-color="#574138"/><stop offset=".86" stop-color="#b59872"/><stop offset="1" stop-color="#fff1bc"/>
+    </linearGradient>
+    <linearGradient id="lmcar-glass" x1="0" x2="1" y1=".3" y2="1">
+      <stop stop-color="#8b6949"/><stop offset=".24" stop-color="#253550"/><stop offset=".61" stop-color="#0a192c"/>
+      <stop offset=".89" stop-color="#3b3433"/><stop offset="1" stop-color="#d9a35c"/>
+    </linearGradient>
+    <radialGradient id="lmcar-chrome" cx=".29" cy=".22" r=".83">
+      <stop stop-color="#fffceb"/><stop offset=".26" stop-color="#f4d195"/><stop offset=".5" stop-color="#ad7041"/>
+      <stop offset=".72" stop-color="#473434"/><stop offset=".91" stop-color="#c99755"/><stop offset="1" stop-color="#ffeabc"/>
+    </radialGradient>
+    <radialGradient id="lmcar-light">
+      <stop stop-color="#fffadc"/><stop offset=".15" stop-color="#ffdf8a" stop-opacity=".94"/>
+      <stop offset=".46" stop-color="#ffb341" stop-opacity=".34"/><stop offset="1" stop-color="#ff9339" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lmcar-beam">
+      <stop stop-color="#fff6bc" stop-opacity=".85"/><stop offset="1" stop-color="#f0b959" stop-opacity="0"/>
+    </linearGradient>
+    <g id="lmcar-hub">
+      <circle r="35" fill="#0a0e1c" stroke="#dec095" stroke-width=".7"/>
+      <circle r="31" fill="#171825" stroke="#3b3437" stroke-width="2"/>
+      <circle r="27" fill="#fff0cb" stroke="#b78851" stroke-width="1.3"/>
+      <circle r="20" fill="#180f1a" stroke="#9e743d" stroke-width="1.5"/>
+      <circle r="16.2" fill="#621427" stroke="#e5af68" stroke-width="5.5" stroke-dasharray="1.15 3.09"/>
+      <circle r="12.8" fill="url(#lmcar-chrome)" stroke="#ffedbc"/>
+      <circle r="8.5" fill="#77202b" stroke="#ffdb91" stroke-width="1.5"/>
+      <path d="M0-9 2-3 8 2 2 2 0 8-2 2-8 2-2-3Z" fill="#f5cb80"/>
+      <path d="M-18-20A27 27 0 0 1-2-27" stroke="#fffcef" stroke-width="2.4" fill="none"/>
+    </g>
+  </defs>
+  <ellipse cx="193" cy="145" rx="181" ry="5" fill="#010914" opacity=".7"/>
+  <path d="m371 69 65-18v65l-65-33Z" fill="url(#lmcar-beam)"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 100Q16 79 34 67L89 25Q113 5 150 5H174Q199 5 211 19L240 50Q312 47 361 56L373 65 369 115 350 122 49 125 18 119Z" fill="url(#lmcar-enamel)" stroke="#f0c181" stroke-width="2.6"/>
+    <path d="M14 110H374V124H14Z" fill="#150d1b"/>
+    <path d="M18 92 36 71 72 59Q152 55 241 55L355 58Q240 55 157 62L34 74Z" fill="#d76643" opacity=".69"/>
+    <path d="M41 65 94 24Q111 10 142 9L183 9Q198 11 210 23" stroke="#ffdda2" stroke-width="1.6" fill="none"/>
+    <g stroke="url(#lmcar-metal)" stroke-width="2.6" fill="url(#lmcar-glass)">
+      <path d="M70 53 103 27Q118 17 144 17L148 51Z"/>
+      <path d="M156 17 179 17Q194 17 202 27L221 50 157 51Z"/>
+      <path d="M210 24 234 50H227Z"/>
+    </g>
+    <path d="m84 49 30-23 12-4-24 27Zm29 0 22-28h5l-21 28Zm49-29h14l-17 24Zm24 1 8 3-18 24h-9Z" fill="#c7dfdf" opacity=".14"/>
+    <path d="M139 19 142 51M148 17 151 51M158 19 158 49M190 21 204 47" fill="none" stroke="#f6ce94" stroke-width=".85"/>
+    <path d="M62 58 145 55 231 53M40 69Q139 58 254 58L348 59" fill="none" stroke="#f9d59b" stroke-width="2.1"/>
+    <path d="M144 56Q151 83 147 112H217Q226 110 228 98L228 55M115 58 111 75" fill="none" stroke="#330b17" stroke-width="1.7"/>
+    <path d="M150 69H227M155 108 213 106Q223 105 224 99" fill="none" stroke="#c25140" stroke-width="1.2"/>
+    <path d="M158 66h13m-46 1h10" stroke="#ffe3a4" stroke-width="3"/>
+    <path d="M238 65 291 63 276 76 241 78Z" fill="#340f1c"/>
+    <path d="m240 66 49-2m-49 6 43-2m-42 6 35-2" stroke="#dba261" fill="none" stroke-width="1.8"/>
+    <path d="M346 55 355 51 343 47 357 48 360 51 355 55Z" fill="#ffdc93"/>
+    <path d="M361 56Q374 56 376 70L375 112 362 114Z" fill="#17172a" stroke="#f6ce88" stroke-width="2"/>
+    <path d="M364 61 368 106M368 63 371 107M372 66 374 108" stroke="#bf945a" stroke-width="1.4"/>
+    <circle cx="90" cy="111" r="40" fill="#060c16"/>
+    <circle cx="318" cy="111" r="40" fill="#060c16"/>
+    <path d="M9 110Q11 91 28 82 61 65 94 66 124 68 137 88L153 112 174 119 131 120Q132 83 98 75C71 70 50 86 49 114L47 122 15 118Z" fill="url(#lmcar-wing)" stroke="#d3a063" stroke-width="2"/>
+    <path d="M15 100Q26 77 86 70 115 68 129 85L136 94" fill="none" stroke="#efa66b" stroke-width="2"/>
+    <path d="M16 110Q37 113 45 106L42 116 17 115Z" fill="#290e20"/>
+    <path d="M270 121 195 121Q223 115 245 96C273 72 298 62 328 65Q360 68 372 99L376 116 359 119C358 93 343 74 319 74Q281 74 278 118Z" fill="url(#lmcar-wing)" stroke="#dbad71" stroke-width="2"/>
+    <path d="M207 118Q228 114 256 92 290 65 322 68T369 98" fill="none" stroke="#ffd08c" stroke-width="2"/>
+    <path d="M222 117Q258 102 278 87L270 106 262 117Z" fill="#390c1b"/>
+    <path d="M129 116H277L275 124H130Z" fill="url(#lmcar-metal)"/>
+    <path d="M132 114H218" stroke="#e9a65f" stroke-width="1.7"/>
+    <path d="M5 112Q15 110 39 114L37 121H8Q3 121 5 112ZM356 114 385 110Q390 110 387 119L358 123Z" stroke="#e6c284" fill="url(#lmcar-metal)" stroke-width="1.1"/>
+    <path d="M18 109 20 123M378 107 378 122" stroke="#f6d79c" stroke-width="4"/>
+    <path d="M12 91Q12 87 20 87L25 89 17 98 11 98Z" fill="#fe5130" stroke="#ffbd77" stroke-width="1.7"/>
+    <path d="M338 72Q343 63 358 64L369 67 369 83Q351 86 338 72Z" fill="url(#lmcar-wing)" stroke="#ffcf81" stroke-width="1.8"/>
+    <ellipse cx="369" cy="75" rx="5" ry="9" fill="#ffedc7" stroke="#ffb444" stroke-width="1.7"/>
+  </g>
+  <g class="lmcar-wheel" style="transform-origin:90px 111px"><use xlink:href="#lmcar-hub" x="90" y="111"/></g>
+  <g class="lmcar-wheel" style="transform-origin:318px 111px"><use xlink:href="#lmcar-hub" x="318" y="111"/></g>
+  <ellipse cx="372" cy="75" rx="39" ry="30" fill="url(#lmcar-light)"/>
+  <ellipse cx="371" cy="75" rx="3" ry="7.5" fill="#fffde7"/>
+  <path d="m375 65 1 9 15 2-15 1-1 9-1-9-8-1 8-2Z" fill="#fffce2"/>
+</svg>
+        </button>
+      </div>
+      <div class="station">
+        <span aria-live="polite" class="trip-note">Нью-Йорк · Декабрь 1938</span>
+        <button class="skip-trip" type="button">Открыть сразу <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </section>
+
   <section id="cases" class="story" aria-labelledby="case-title-editorial-case">
     <svg class="sweep top" aria-hidden="true" width="1440" height="80" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="none">
       <path d="M-2 24 C355 112 935 -30 1442 38 V82 H-2Z" fill="currentColor"/>
@@ -154,7 +271,7 @@
 
   <section id="team" class="founder" aria-labelledby="founder-title">
     <figure>
-      <img src="/elena-about-v3.jpg" alt="Елена Леонтьева" width="1339" height="1800" loading="lazy">
+      <img src="/elena-about-v3.jpg" data-holiday="/assets/elena-velvet-1938.webp" data-holiday-alt="Елена Леонтьева в винном бархате в студии. Новогодняя стилизация" alt="Елена Леонтьева" width="1339" height="1800" loading="lazy">
     </figure>
     <div>
       <p class="folio">Основатель и главный продюсер</p>
@@ -259,8 +376,14 @@
     <p class="sender">LEONTIEVA MEDIA</p>
     <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="currentColor"><path d="m16 0 1.35 12.74 8.55-6.64-6.64 8.55L32 16l-12.74 1.35 6.64 8.55-8.55-6.64L16 32l-1.35-12.74L6.1 25.9l6.64-8.55L0 16l12.74-1.35L6.1 6.1l8.55 6.64Z"/></svg>
     <h2 id="holiday-title">С Новым <em>2027 годом!</em></h2>
-    <p>Пусть важные слова будут услышаны,<br>а&nbsp;случайные встречи станут началом<br>большого дела.</p>
-    <button type="button" class="jingle" hidden><span aria-hidden="true">▶</span> <span>Включить мелодию</span></button>
+    <p class="wish-text">Пусть важные слова будут услышаны,<br>а&nbsp;случайные встречи станут началом<br>большого дела.</p>
+    <div class="greeting-actions">
+      <button type="button" class="jingle" data-radio hidden><span aria-hidden="true">▶</span> <span>Включить музыку</span></button>
+      <button type="button" class="copy-wish">Скопировать ссылку</button>
+    </div>
+    <div class="copy-help" role="status" aria-live="polite"></div>
+    <input class="manual-link" hidden readonly aria-label="Ссылка на открытку">
+    <button class="continue-relay" type="button">Передать микрофон дальше <span aria-hidden="true">→</span></button>
   </div>
   <div class="post-view" aria-hidden="true"></div>
 </dialog>

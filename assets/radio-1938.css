@@ -1,0 +1,156 @@
+/* The radio is visible in the masthead, with the same controls inside the card. */
+.radio-toggle[hidden],.edition #relay[hidden],.postcard [hidden] {display:none}
+.radio-toggle {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;
+  padding:0 16px;border-radius:32px;border:1px solid #e8c585;
+  color:#11233a;background:#f0d6a8;cursor:pointer;font:500 14px/1 Arial,sans-serif;flex:none;
+}
+.radio-toggle span:first-child {font-size:11px;width:12px}
+.radio-toggle:hover {background:#ffe9c6}
+.radio-toggle[aria-pressed=true] {background:#162c43;color:#ffe1ab}
+@media(max-width:1080px) and (min-width:931px){
+  .edition .site-header nav {font-size:13px;gap:16px}
+  .edition .site-header .header-cta {padding-inline:12px;font-size:13px}
+  .edition .radio-toggle {padding-inline:12px;font-size:13px}
+}
+@media(max-width:930px){
+  .radio-toggle {margin-left:auto}
+  .edition .radio-toggle:not([hidden])+.winter-control {margin-left:0}
+}
+@media(max-width:580px){
+  .festive .edition .site-header {padding-inline:4.2vw;gap:9px}
+  .festive .edition .menu-toggle {font-size:0;gap:0;min-width:30px;justify-content:center}
+  .edition .radio-toggle {font-size:13px;padding-inline:12px;gap:6px;min-height:39px}
+  .edition .radio-toggle span:first-child {font-size:10px}
+}
+@media(max-width:364px){
+  .festive .edition .site-header {gap:6px}
+  .edition .radio-toggle {padding-inline:9px;font-size:12px;gap:4px}
+  .festive .edition .lm-brand {font-size:17px}
+}
+
+/* The illustrated soundstage sits between services and the editorial case. */
+.festive .edition main>.studio {padding-bottom:clamp(40px,5vw,88px)}
+.edition main>section#relay {
+  display:block;background:#fffdf9;padding:0 var(--gutter) clamp(46px,5vw,84px);
+  scroll-margin-top:10px;
+}
+.broadcast {
+  position:relative;isolation:isolate;overflow:hidden;
+  color:var(--champagne);background:linear-gradient(#041326,#061528 55%,#030e20);
+  border-radius:clamp(28px,4.2vw,70px);box-shadow:0 0 0 4px #fffdf9,0 0 0 5px #bb955a75;
+}
+.broadcast-copy {
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:clamp(25px,3.2vw,54px) 16px 0;
+}
+.broadcast .broadcast-label,.station {color:#e8c384;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.broadcast .broadcast-label {display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.broadcast-label::after,.broadcast-label::before {
+  content:"";width:clamp(12px,4vw,68px);height:1px;background:var(--gold);
+}
+.broadcast #relay-title {
+  margin:0 0 14px;color:#fff5dd;outline:none;font-size:clamp(42px,4.7vw,73px);line-height:1.04;
+}
+.broadcast h2 em {color:#ebc387}
+.broadcast-copy>p:not(.broadcast-label) {
+  max-width:590px;margin:0;line-height:1.48;font-size:clamp(15px,1.2vw,19px);color:#e0e5ed;text-wrap:balance;
+}
+.wishes {display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:21px}
+.wishes button,.copy-wish {
+  min-height:44px;padding:12px 20px;border:1px solid #c49f61cc;border-radius:50px;
+  background:#071a2edd;color:#f4d7a8;font:normal 15px/1.25 Arial,sans-serif;cursor:pointer;
+  transition:color .22s,background .22s;
+}
+.wishes button[aria-pressed=true],.wishes button:hover,.copy-wish {color:#061426;background:#eed2a2}
+.street {position:relative;isolation:isolate;overflow:hidden;--tire-base:clamp(13px,1.7vw,28px)}
+.street .skyline {
+  width:100%;aspect-ratio:2000/667;position:relative;
+  background:url('./studio-avenue-1938.webp') center bottom/cover no-repeat;
+  mask-image:linear-gradient(transparent 0%,#000 16%);
+}
+.skyline i {
+  position:absolute;left:80%;top:28%;width:18%;aspect-ratio:1;pointer-events:none;
+  transform:translate(-50%,-50%);background:radial-gradient(closest-side,#ffcf5a88,transparent);
+  opacity:0;transition:opacity .42s;
+}
+.on-air .skyline i,.in-transit .skyline i {opacity:1}
+.road {
+  position:relative;height:clamp(36px,4.2vw,66px);
+  background:linear-gradient(#010e22,#1e2a37 22%,#101b2d 51%,#041125 95%);
+}
+.road::before {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(95deg,transparent,#f3ca841a 12%,transparent 24%,#cea4590d 42%,transparent 55%,#ffc56624 79%,transparent 93%);
+}
+.road::after {
+  content:"";position:absolute;left:0;right:0;bottom:10%;height:1px;
+  background:repeating-linear-gradient(90deg,#be9a6261 0 42px,transparent 42px 100px);
+}
+.motor {
+  position:absolute;z-index:2;left:4%;bottom:var(--tire-base);cursor:pointer;display:block;
+  width:clamp(168px,24%,340px);padding:0;margin:0;background:none;border:0;color:inherit;
+  filter:drop-shadow(0 3px 3px #030817ea);border-radius:32px;
+}
+.motor:focus-visible {outline:2px solid #ffe5a6;outline-offset:3px}
+.motor::after {
+  content:"";position:absolute;pointer-events:none;top:41%;left:85%;width:63%;height:54%;
+  clip-path:polygon(0 9%,100% 0,100% 100%,0 26%);opacity:.73;
+  background:linear-gradient(92deg,#fff3b586,transparent 98%);
+}
+.motor .lmcar {display:block;width:100%;height:auto;overflow:visible}
+.lmcar-wheel {transform-box:view-box}
+.in-transit .motor {will-change:transform}
+.in-transit .motor::after {opacity:1}
+.station {
+  display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:space-between;
+  padding:4px 4.5% 13px;font-size:11px;
+}
+.skip-trip,.continue-relay {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;
+  font:normal 14px/1.25 Arial,sans-serif;letter-spacing:normal;
+  padding:0;border:0;color:#ffe0a9;background:none;cursor:pointer;
+}
+.skip-trip:hover,.continue-relay:hover {text-decoration:underline;text-underline-offset:4px}
+.postcard .greeting-copy {padding-top:35px}
+.postcard .greeting-copy .wish-text {max-width:420px;line-height:1.48;text-wrap:balance}
+.greeting-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.greeting-actions button {font-size:14px;min-height:44px;padding:11px 18px}
+.copy-wish:hover {background:#ffe5bf}
+.postcard .post-view {height:clamp(170px,48vw,313px);margin-top:clamp(-55px,-7vw,-24px)}
+.continue-relay {margin-top:4px;min-height:40px}
+.manual-link,.copy-help:not(:empty) {display:block;max-width:100%;margin:12px auto 0;font-size:13px;color:#dce5f0}
+.manual-link {background:#fff6e8;color:#071a2e;border:0;border-radius:8px;padding:8px;width:31em}
+@media(max-width:760px) {
+  .edition main>section#relay {padding:0 max(14px,4vw) 40px}
+  .broadcast-copy {padding:28px 15px 9px}
+  .broadcast .broadcast-label {font-size:10px;letter-spacing:.14em;gap:9px}
+  .broadcast #relay-title {font-size:clamp(36px,10.9vw,54px)}
+  .broadcast #relay-title em {display:block}
+  .broadcast-copy>p:not(.broadcast-label) {font-size:15px}
+  .wishes {gap:8px;margin-top:17px}
+  .wishes button {font-size:14px;padding:9px 14px}
+  .street .skyline {width:128%;left:-22%}
+  .on-air .skyline i,.in-transit .skyline i {left:80%}
+  .motor {width:clamp(122px,35%,200px)}
+  .station {font-size:10px;letter-spacing:.08em;padding:0 12px 8px;justify-content:space-evenly}
+  .skip-trip {font-size:13px}
+  .postcard .greeting-copy {padding:43px 14px 0}
+  .postcard .greeting-copy .wish-text {max-width:360px}
+  .greeting-actions {gap:8px}
+  .greeting-actions button {font-size:13px;padding-inline:12px}
+}
+@media(max-width:410px) {
+  .wishes button {font-size:13px;padding-inline:11px;min-height:41px}
+  .greeting-actions {display:grid;grid-template-columns:1fr;justify-items:center}
+  .greeting-actions button {min-width:192px}
+  .postcard .post-view {height:184px}
+  .postcard h2 {font-size:34px}
+  .postcard .sender {margin-bottom:9px}
+}
+@media(max-height:730px){
+  .postcard .greeting-copy {padding-top:27px}
+  .postcard .post-view {height:26vh;margin-top:-3vh}
+  .postcard .greeting-copy>p.wish-text {font-size:14px;line-height:1.36;margin-bottom:12px}
+  .postcard .greeting-copy>svg {display:none}
+}

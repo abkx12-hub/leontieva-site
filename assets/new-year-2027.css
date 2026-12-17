@@ -292,3 +292,13 @@ body .winter-snow i:has(svg) {color:#fff8e9}
   .festive .cover-art {background-position:40% 50%}
   .edition .bauble span {bottom:11%;right:10%}
 }
+
+/* Position the holiday images inside the existing frames. */
+.calling-card .portrait .holiday-portrait {object-position:50% 13%}
+.entry-page .entry-hero-media .holiday-portrait {object-position:center 25%}
+.studio .holiday-portrait {object-position:50% 35%}
+@media(max-width:760px) {
+  .calling-card .portrait .holiday-portrait {object-position:50% 9%}
+  .studio .holiday-portrait {aspect-ratio:1;object-position:50% 27%}
+  .edition .studio figcaption {font-size:12px;padding:48px 17px 15px}
+}
