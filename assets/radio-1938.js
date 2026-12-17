@@ -95,6 +95,16 @@
     ['voice', 'Пусть в новом году вас услышат именно те, кому так важно узнать вашу историю.']
   ]);
   let choice = 'new-year';
+  let voice;
+  // No URL configured, no import, no audio request, no extra controls.
+  function updateVoice(personal) {
+    if (personal && card.dataset.elenaVoice && !voice) {
+      voice = import('./postcard-voice.js?v=1')
+        .then(module => module.prepareVoice({ card, signature, track, radios, isMuted: () => muted, play }))
+        .catch(() => { voice = null; });
+    }
+    voice?.then(refresh => refresh?.());
+  }
   const wishes = [...relay.querySelectorAll('[data-wish]')];
   const sample = relay.querySelector('.wish-sample');
   const launch = relay.querySelector('.open-wish');
@@ -125,8 +135,9 @@
     help.textContent = '';
     manual.hidden = true;
     copy.textContent = 'Скопировать ссылку';
-    const personal = choice === 'new-year';
+    const personal = choice === 'new-year' || (Boolean(card.dataset.elenaVoice) && ['meetings', 'ideas', 'voice'].includes(choice));
     signature.hidden = !personal;
+    updateVoice(personal);
     sender.textContent = incoming && !personal ? 'Вам прислали открытку' : 'LEONTIEVA MEDIA';
     label.textContent = incoming || personal ? 'Создать свою открытку' : 'Выбрать другой текст';
     instruction.hidden = !season || (!incoming && personal);

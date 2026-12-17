@@ -272,3 +272,14 @@
   .broadcast .wishes {max-width:310px}
   .postcard .post-close {top:7px;right:6px}
 }
+
+/* Only the signed card can have a verified recording. */
+.postcard .listen-elena {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;margin:0 0 12px;padding:10px 18px;max-width:100%;
+  color:#fbe6ba;background:#112844;border:1px solid #d8b675;border-radius:48px;
+  font:500 14px/1.35 Arial,sans-serif;cursor:pointer;
+}
+.postcard .listen-elena:hover,.postcard .listen-elena[aria-pressed=true] {color:#071a2e;background:#eed2a2}
+.postcard .listen-elena span:first-child {font-size:12px;min-width:12px}
+.postcard .listen-elena[hidden],.postcard .card-signature[hidden]+.listen-elena {display:none}
