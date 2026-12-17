@@ -219,3 +219,36 @@ body .winter-snow i:has(svg) {color:#fff8e9}
   .entry-page .entry-hero {gap:37px}
   .winter-control {background:#061528cf}
 }
+
+/* Keep long Cyrillic headings and the year together on narrow screens. */
+.winter-note>strong {text-wrap:balance}
+.casebook .book-top {width:100%;box-sizing:border-box}
+.casebook .book-top a,.casebook .winter-note {color:#f8f2e6}
+.casebook .book-top a:last-child {color:#efd29f}
+.casebook .book-top a:focus-visible,.casebook .winter-note:focus-visible {outline-color:#edc88f}
+.calling-card dialog[open] {max-height:90dvh;overflow:auto}
+.media-program-page .entry-hero h1 {font-size:clamp(35px,5vw,71px);line-height:1.07}
+.entry-page .entry-hero h1 {text-wrap:balance}
+@media(min-width:761px) and (max-width:1100px) {
+  .entry-page .entry-hero h1 {font-size:5.28vw}
+  .media-program-page .entry-hero h1 {font-size:4.98vw}
+}
+@media(max-width:760px) {
+  .winter-note:not(.winter-card)::after {
+    width:49%;right:-5%;mask-image:linear-gradient(90deg,transparent,#000 40%);
+  }
+  .entry-page .entry-hero h1 {font-size:min(10.3vw,54px);line-height:1.06}
+  .media-program-page .entry-hero h1 {font-size:min(8.75vw,48px);line-height:1.09}
+  .casebook .book-top a,.casebook .book-top a:last-child {font-size:clamp(12px,3.5vw,16px)}
+  .casebook .book-top a:last-child {text-align:right}
+  .winter-note>strong {max-width:9.7em}
+  .winter-note>span {line-height:1.45}
+}
+@media(max-width:366px) {
+  .calling-card .line span {font-size:12px}
+  .calling-card .primary {font-size:13px}
+  .calling-card .content {padding-inline:15px}
+  .winter-note>strong {font-size:19px}
+  .winter-card>span {font-size:8px}
+}
+.postcard h2 em {word-spacing:.08em}
