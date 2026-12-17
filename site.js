@@ -19,6 +19,7 @@
   document.body.append(dialog);
   const scrollArea = dialog.querySelector('.request-scroll');
   const title = dialog.querySelector('#request-title');
+  let previousChoice = '';
   let opener;
   let placeholder;
   let originalScroll = 0;
@@ -44,10 +45,11 @@
   }
   document.querySelectorAll('a[href="#contact"]').forEach(link => link.addEventListener('click', event => {
     const format = link.dataset.format;
-    if (format) {
-      const field = form.querySelector('[name="done"]');
-      if (field.value !== format) form.querySelector('.draft-preview')?.remove();
-      field.value = format;
+    const field = form.querySelector('[name="done"]');
+    if (field && (format || (previousChoice && field.value === previousChoice))) {
+      if (field.value !== (format || '')) form.querySelector('.draft-preview')?.remove();
+      field.value = format || '';
+      previousChoice = field.value;
     }
     // Native anchors remain the fallback when the browser lacks modal dialogs.
     if (typeof dialog.showModal !== 'function') return;
@@ -56,7 +58,7 @@
     closeMenu();
     opener = link;
     originalScroll = window.scrollY;
-    title.textContent = format === 'Участие на ТВ' ? 'Обсудим участие на ТВ.' : format === 'Видеоинтервью' ? 'Обсудим интервью.' : 'Расскажите о задаче.';
+    title.textContent = link.dataset.title || (format === 'Участие на ТВ' ? 'Обсудим участие на ТВ.' : format === 'Видеоинтервью' ? 'Обсудим интервью.' : 'Расскажите о задаче.');
     placeholder = document.createElement('div');
     placeholder.setAttribute('aria-hidden', 'true');
     placeholder.style.height = form.getBoundingClientRect().height + 'px';

@@ -1,0 +1,211 @@
+/* Home cover and editorial sections */
+.edition {--gutter:max(6.9vw,calc((100vw - 1360px)/2));--pad:var(--gutter);font-family:Arial,Helvetica,sans-serif}
+.edition h1,.edition h2,.edition h3,.edition summary {font-family:var(--display);font-weight:400;letter-spacing:-.036em;overflow-wrap:normal}
+.edition h2,.edition .contact-copy h2 {font-size:clamp(48px,5.15vw,82px); line-height:1.02; margin:0 0 28px}
+.edition h2 em {color:#90662e; font-weight:400}
+.edition p {text-wrap:pretty}
+.edition p,.edition a { -webkit-font-smoothing:antialiased}
+.edition main>section {padding:clamp(70px,7.4vw,135px) var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(56px,8vw,155px);align-items:center}
+.edition .folio,.edition .contact-copy .folio,.season-label {
+  display:flex;align-items:center;gap:15px;margin:0 0 26px;
+  color:#89622c;font:500 clamp(10px,.83vw,13px)/1.45 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;
+}
+.edition .folio::before {content:"";width:42px;height:1px;background:var(--gold);flex:none}
+.edition .summary,.edition .contact-copy>p:not(.folio,.contact-channel-note) {font-size:clamp(17px,1.35vw,22px);color:#344254;line-height:1.55;max-width:46ch;margin:0 0 24px}
+.lm-button,.lm-link {
+  display:inline-flex;justify-content:center;align-items:center;gap:24px;min-height:46px;
+  width:fit-content;font-size:15px;line-height:1.3;text-decoration:none;font-weight:500;
+}
+.lm-button {
+  padding:17px 25px; min-height:58px; border-radius:3px;
+  background:linear-gradient(107deg,#dcb477,#fae3b9 47%,#e5c187);
+  color:var(--deep);box-shadow:inset 0 0 0 1px #fff3ce55;
+  transition:box-shadow .3s,background-color .3s; font-weight:600;
+}
+.lm-button.dark {color:var(--paper); background:var(--midnight)}
+.lm-link {gap:13px;border-bottom:1px solid #ad864ba8; min-height:40px}
+.lm-button svg,.lm-link svg {flex:none;transition:transform .3s}
+.lm-button:hover,.lm-link:hover {text-decoration:none}
+.lm-button:hover {box-shadow:0 5px 24px #90662e4d}
+.lm-link:hover {border-color:currentColor}
+.lm-button:hover svg,.lm-link:hover svg {transform:translateX(4px)}
+.edition main>.cover {
+  display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;
+  min-height:clamp(610px,49vw,880px);gap:0;padding:clamp(64px,5.3vw,110px) var(--gutter);
+  color:var(--champagne);background:var(--deep);
+}
+.cover-scene {position:absolute;z-index:-1;inset:0 0 0 46%;overflow:hidden}
+.cover-art {
+  position:absolute;inset:0; background:url('/elena-hero-v4.jpg') 50% 19% / cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 36%);
+}
+.festive .cover-scene {left:34%;background:#051224}
+.festive .cover-art {
+  background-image:url('./lm-noel.webp');background-position:36% 50%;
+  mask-image:linear-gradient(90deg,transparent 1%,#0003 12%,#000 32%);
+}
+.cover-art i {display:none;position:absolute;color:#fff6d9;filter:drop-shadow(0 0 6px #ffc677);opacity:0}
+.winter-running .cover-art i {display:block;animation:glint 7s ease-in-out infinite}
+.cover-art i:first-child {left:38%;top:31%}
+.cover-art i:last-child {left:69%;top:51%;animation-delay:-4s}
+@keyframes glint {0%,62%,96%,100%{opacity:0;transform:scale(.3) rotate(0)}78%{opacity:.97;transform:scale(1.2) rotate(38deg)}}
+.cover-copy {position:relative}
+.season-label {color:#e6c28a;gap:12px;letter-spacing:.18em;margin-bottom:clamp(23px,2vw,33px)}
+.season-label svg {flex:none}
+.cover h1 {
+  font-size:clamp(65px,6.75vw,114px); letter-spacing:-.04em;
+  color:#fcf8ee;line-height:.99;margin:0;font-kerning:normal;
+}
+.cover h1 em {display:inline-block;letter-spacing:-.043em;font-weight:400;color:#edcb98;padding-right:.08em}
+.cover-summary {
+  font-size:clamp(17px,1.34vw,22px);font-weight:400;line-height:1.53;color:#e0e5ed;
+  max-width:min(39vw,47ch);margin:clamp(23px,2vw,36px) 0 clamp(29px,2.45vw,48px);
+}
+.cover-actions {display:flex;align-items:center;gap:clamp(22px,2.55vw,54px)}
+.cover-actions .lm-link {color:#f7edda}
+.cover-actions .lm-button {gap:0}
+.cover-actions .lm-button span {margin-left:.28em}
+.cover-actions .lm-button svg {margin-left:28px;transform:rotate(90deg)}
+.cover-actions .lm-button:hover svg {transform:translateY(3px) rotate(90deg)}
+.cover-actions .lm-link svg {color:#e6c28a}
+.edition main>.annual {background:linear-gradient(100deg,#fbf9f4,#f5efe3);align-items:center}
+.annual .terms {font-size:16px;line-height:1.55;max-width:48ch;margin:0 0 32px}
+.calendar {display:flex;flex-direction:column;align-items:center;color:#b69458}
+.dial {position:relative;display:grid;place-items:center;width:clamp(210px,21vw,342px);aspect-ratio:1}
+.dial>svg {position:absolute;inset:0;width:100%;height:100%}
+.dial .progress {transition:stroke-dasharray .65s cubic-bezier(.22,.7,.35,1)}
+.dial .pointer {transform-origin:100px 100px;transform:rotate(90deg);transition:transform .65s cubic-bezier(.22,.7,.35,1)}
+.dial>div {display:grid;place-items:center;gap:5px;position:absolute;top:50%;left:50%;transform:translate(-50%,-51%)}
+.dial b {color:var(--midnight);font:400 clamp(68px,6.6vw,110px)/.94 var(--display);letter-spacing:-.04em}
+.dial span {color:#916d36;text-transform:uppercase;letter-spacing:.2em;font-size:11px}
+.periods {display:none}
+.interactive .periods {display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #c9bca4;width:min(100%,430px);margin:24px auto 0}
+.periods button {border:0;padding:12px 3px;background:none;color:#515965;font:normal 17px/1.3 Arial,sans-serif;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.periods button[aria-pressed=true] {border-color:#a67a3c;color:var(--midnight);font-weight:600}
+.periods button:hover {color:#80561f}
+.period-copy {width:min(100%,440px);text-align:center;margin-top:20px;min-height:5em}
+.period-copy p {margin:0 0 14px;font-size:16px;line-height:1.55}
+.period-copy strong {display:block}
+.interactive .period-copy strong {display:none}
+.edition main>.studio {background:#fffdf8}
+.studio figure,.founder figure {position:relative}
+.studio img,.founder img {display:block;width:100%;object-fit:cover;aspect-ratio:4/5;height:auto}
+.studio img {aspect-ratio:5/6;object-position:39% center}
+.studio figcaption {position:absolute;inset:auto 0 0;padding:55px 24px 20px;background:linear-gradient(transparent,#041325c9);color:#f9edd6;font-size:14px}
+.formats {border-top:1px solid var(--line)}
+.edition details {border-bottom:1px solid var(--line);padding:0}
+.edition summary {list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:clamp(22px,1.93vw,34px);line-height:1.2;padding:23px 0;cursor:pointer;letter-spacing:-.025em}
+.edition summary::-webkit-details-marker {display:none}
+.edition summary::after {content:"+";font:normal 26px/1 Arial,sans-serif;color:#9a7137}
+.edition details[open] summary::after {content:"−"}
+.edition details p,#relationships p {margin:0 0 16px;line-height:1.6;font-size:16px;max-width:60ch}
+.edition details .lm-link {margin-bottom:22px;font-size:14px;min-height:36px}
+.studio .formats+.lm-link {margin-top:28px}
+.edition main>.story {background:var(--midnight);color:var(--paper);grid-template-columns:1.32fr 1fr}
+.story .folio,.story h2 em {color:#e5bf84}
+.story img {width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.story .summary {color:#dde3ec}
+.story .lm-link {margin-top:10px;color:#f0d3a2}
+.founder h2 em {display:block}
+#relationships {border-top:1px solid var(--line);margin-top:42px;padding-top:35px}
+#relationships h3 {font-size:clamp(28px,2.5vw,41px);margin:0 0 18px}
+.twin {display:flex;gap:8px 25px;flex-wrap:wrap}
+.twin a {font-size:14px}
+.edition main>.questions {align-items:start;background:#fffdf8;grid-template-columns:.76fr 1.24fr}
+.edition main>.contact-section {align-items:start;grid-template-columns:.9fr 1.1fr;gap:6vw;background:#f1eadf}
+.edition .contact-copy h2 em {display:block}
+.edition footer {background:var(--deep);color:#f7edda}
+.edition footer p {color:#d8dee9;font-size:12px}
+.edition .footer-links {display:flex;flex-wrap:wrap;gap:14px 24px;font-size:14px}
+
+@media(min-width:1850px) {
+  .cover-art {background-position:center 27%}
+  .festive .cover-scene {left:calc(50% - 270px)}
+  .festive .cover-art {max-width:1580px;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 88%,transparent)}
+}
+@media(max-width:1150px){
+  .edition {--gutter:5.3vw}
+  .edition main>section {gap:5.5vw}
+  .cover h1 {font-size:7.5vw}
+  .cover-summary {max-width:40vw}
+  .cover-actions .lm-button {font-size:14px;padding:15px 18px}
+  .cover-actions .lm-button svg {margin-left:16px}
+  .cover-actions .lm-link {gap:8px;font-size:14px}
+  .edition main>.cover {min-height:565px}
+  .festive .cover-scene {left:39%}
+  .festive .cover-art {background-position:42% 50%; mask-image:linear-gradient(90deg,transparent,#000 28%)}
+  .edition .contact-section .lead-form {padding:22px}
+}
+@media(min-width:761px) and (max-width:960px){
+  .cover h1 {font-size:7.75vw}
+  .cover-summary {max-width:43vw;font-size:16px}
+  .season-label {font-size:10px;letter-spacing:.11em}
+  .cover-actions {gap:15px}
+  .cover-actions .lm-button {min-height:50px;padding:13px}
+  .cover-actions .lm-button svg {margin-left:8px;width:16px}
+  .cover-actions .lm-link svg {display:none}
+  .edition main>.cover {min-height:510px;padding-block:53px}
+  .festive .cover-art {background-position:44% 50%}
+  .edition h2,.edition .contact-copy h2 {font-size:43px}
+  .edition .folio {font-size:10px;letter-spacing:.1em;gap:9px}
+  .edition .folio::before {width:27px}
+  .founder img {aspect-ratio:2/3}
+  .periods button {font-size:15px}
+  .edition main>.contact-section {grid-template-columns:1fr 1.14fr;gap:3.3vw}
+  .edition .lead-form-grid {grid-template-columns:1fr}
+  .edition footer {flex-wrap:wrap}
+}
+@media(max-width:760px) {
+  .edition {--gutter:max(20px,6vw)}
+  .edition main>section:not(.cover) {display:flex;flex-direction:column;gap:34px;align-items:stretch;padding-block:55px}
+  .edition main>.cover {display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:auto;padding:0 0 40px;gap:0}
+  .cover-scene,.festive .cover-scene {position:relative;inset:auto;z-index:auto;width:100%;height:clamp(254px,80vw,420px)}
+  .cover-art {background-position:center 13%;mask-image:linear-gradient(#000 58%,transparent 100%)}
+  .festive .cover-scene {height:clamp(205px,68vw,365px)}
+  .festive .cover-art {
+    background-image:url('./lm-noel-small.webp');background-position:50% 48%;
+    mask-image:linear-gradient(#000 77%,transparent);
+  }
+  .cover-copy {display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 15px;margin-top:-12px;z-index:1}
+  .festive .cover-copy {margin-top:2px}
+  .season-label {font-size:clamp(9px,2.54vw,12px);margin-bottom:16px;gap:10px;letter-spacing:.15em}
+  .season-label svg {height:18px;width:18px}
+  .season-label::after {content:"";width:18px;height:1px;background:var(--gold)}
+  .cover h1 {font-size:clamp(42px,13.4vw,72px);line-height:1.01;letter-spacing:-.038em}
+  .cover-summary {max-width:min(100%,41ch);font-size:clamp(15px,4vw,18px);line-height:1.48;margin:18px 0 23px;text-wrap:balance}
+  .cover-actions {gap:12px 19px;justify-content:center;flex-wrap:wrap}
+  .cover-actions .lm-button {min-height:51px;padding:15px 21px}
+  .cover-actions .lm-button svg {margin-left:18px;width:19px}
+  .cover-actions .lm-link {font-size:14px;min-height:38px}
+  .edition .folio {font-size:10px;letter-spacing:.14em;gap:11px;margin-bottom:18px}
+  .edition .folio::before {width:28px}
+  .edition h2,.edition .contact-copy h2 {font-size:clamp(39px,10.95vw,62px);margin-bottom:19px}
+  .edition .summary,.edition .contact-copy>p:not(.folio,.contact-channel-note) {font-size:17px;margin-bottom:20px}
+  .annual .terms {font-size:15px;margin-bottom:22px}
+  .annual .lm-button {padding:15px 19px;font-size:14px;gap:13px;min-height:50px}
+  .dial {width:212px}
+  .interactive .periods {margin-top:15px}
+  .periods button {font-size:15px}
+  .period-copy {min-height:6em}
+  .period-copy p {font-size:15px;margin:0}
+  .studio img {aspect-ratio:4/3}
+  .founder img {aspect-ratio:5/5.6;object-position:50% 16%}
+  .story img {aspect-ratio:5/4;object-position:50% 40%}
+  .edition summary {font-size:22px;padding-block:20px}
+  .edition details p,#relationships p {font-size:15px}
+  .edition main>.contact-section {padding-inline:var(--gutter);gap:21px}
+  .edition .contact-section .lead-form {padding:19px}
+  .edition footer {padding:36px var(--gutter) 76px;gap:26px;align-items:flex-start;flex-direction:column}
+}
+@media(max-width:490px) {
+  .cover-actions {flex-direction:column}
+  .cover-actions .lm-link {border-bottom:0}
+}
+@media(max-width:370px) {
+  .cover h1 {font-size:13.1vw}
+  .cover-actions .lm-button {padding-inline:14px}
+  .cover-summary {font-size:14px}
+  .annual .lm-button {font-size:13px;gap:9px}
+  .edition .folio {letter-spacing:.09em}
+  .edition h2,.edition .contact-copy h2 {font-size:10.6vw}
+}
