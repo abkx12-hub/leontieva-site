@@ -252,3 +252,43 @@ body .winter-snow i:has(svg) {color:#fff8e9}
   .winter-card>span {font-size:8px}
 }
 .postcard h2 em {word-spacing:.08em}
+
+/* Keep the switch out of the reading and contact areas at every viewport. */
+.site-header .winter-control,.book-top .winter-control,.calling-card .winter-control {
+  position:relative;inset:auto;flex:none;width:42px;height:42px;min-height:0;
+  padding:0;box-shadow:none;
+}
+.site-header .winter-control span,.book-top .winter-control span,.calling-card .winter-control span {display:none}
+.site-header .winter-control::after,.book-top .winter-control::after,.calling-card .winter-control::after {left:7px}
+.calling-card .portrait .winter-control {position:absolute;inset:14px 14px auto auto;background:#061528d9}
+.festive .site-header .header-cta,.festive .site-header nav {margin-left:auto}
+.festive .site-header {gap:clamp(12px,1.4vw,26px)}
+@media(max-width:930px) {
+  .site-header .winter-control {margin-left:auto}
+  .site-header .menu-toggle {gap:10px;padding-left:3px}
+  .site-header .winter-control,.book-top .winter-control {height:40px;width:40px}
+  .casebook .book-top .winter-control {background:transparent}
+  .casebook .book-top a:last-of-type {text-align:right}
+  .casebook .book-top a {font-size:13px}
+  .calling-card .portrait .winter-control {inset:12px 12px auto auto}
+  .entry-page .entry-hero-media img {object-position:50% 15%}
+}
+@media(max-width:760px){
+  .edition .request-header h2 {font-size:clamp(26px,7.7vw,34px);margin:6px 25px 9px 0;line-height:1.09;letter-spacing:-.028em}
+  .edition .request-header {padding:18px 19px 14px}
+  .edition .request-header>p:last-of-type {font-size:13px}
+  .edition .request-header .request-kicker {font-size:10px}
+  .edition .request-header .request-close {top:10px;right:10px}
+}
+@media(max-width:360px) {
+  body .lm-brand {font-size:18px}
+  .site-header .menu-toggle {gap:8px}
+  .site-header .winter-control {width:36px;height:36px}
+  .site-header .winter-control::after {left:4px}
+  .site-header .winter-control svg {width:18px;height:18px}
+}
+@media(min-width:761px) and (max-width:960px) {
+  .edition .cover h1 {font-size:7.2vw}
+  .festive .cover-art {background-position:40% 50%}
+  .edition .bauble span {bottom:11%;right:10%}
+}

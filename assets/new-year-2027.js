@@ -93,7 +93,11 @@
     switcher.className = 'winter-control';
     switcher.innerHTML = crystal + '<span></span>';
     switcher.setAttribute('aria-label', 'Снег и мерцание гирлянды');
-    document.body.append(snow, switcher);
+    document.body.append(snow);
+    const portrait = document.querySelector('.calling-card .portrait');
+    const toggle = header?.querySelector('[data-menu-toggle]');
+    if (toggle) toggle.before(switcher);
+    else (header || portrait || document.body).append(switcher);
     for (const svg of switcher.querySelectorAll('svg')) svg.setAttribute('aria-hidden', 'true');
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let preference;
