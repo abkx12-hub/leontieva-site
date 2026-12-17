@@ -178,3 +178,44 @@ body .lead-form-footer>p {font-size:12px}
 @media print {
   .winter-lights,.winter-control,.winter-snow,.winter-note {display:none!important}
 }
+
+/* Arch motifs and rounded edge details, shared by the entire site */
+.site-header .header-cta,.site-header .header-cta:hover,
+body .button,.entry-page .button-gold,.calling-card .primary,.calling-card .qr-open,
+body .request-direct>a,.calling-card .qr-download,.calling-card .close {
+  border-radius:40px;
+}
+body .contact-channel,body .lead-form,.calling-card .winter-card,.entry-page .entry-hero-media figcaption {
+  border-radius:19px;
+}
+body .lead-form input,body .lead-form textarea,body .copy-draft,body .draft-preview pre {border-radius:12px}
+body .contact-dialog,.calling-card .card,.calling-card dialog {border-radius:28px;overflow:hidden}
+body .contact-dialog .lead-form {border-radius:0}
+body .request-close {border-radius:50%}
+.entry-page .entry-hero-media {
+  overflow:hidden;border-radius:48% 48% 24px 24px / 34% 34% 24px 24px;
+  outline:1px solid #bd995f;outline-offset:7px;
+}
+.entry-page .entry-hero-media figcaption {border-radius:0}
+.entry-page .entry-hero-media img {object-position:center 22%}
+.entry-page .entry-product-card,.practice-focus>a,.book-hero img,.casebook .book-part,.casebook .book-contact {border-radius:22px}
+.casebook .book-top {border-radius:0}
+.calling-card .portrait img {object-position:50% 21%}
+.calling-card .primary {min-height:48px}
+.calling-card .signature {font-size:24px}
+.calling-card .winter-note strong {letter-spacing:-.035em}
+.calling-card .card {box-shadow:0 0 0 5px #031020,0 0 0 6px #b7955a7a,0 20px 100px #050b15}
+.calling-card .qr-open {background:#fffaf2}
+.calling-card main {padding-bottom:70px}
+body .winter-snow i:has(svg) {color:#fff8e9}
+@media(max-width:760px){
+  .calling-card .portrait img {object-position:50% 14%}
+  .calling-card .content {padding-inline:19px}
+  .calling-card .card {border-radius:27px}
+  .calling-card main {padding-inline:15px}
+  .calling-card .bottom {padding-right:10px}
+  body .contact-dialog {border-radius:21px}
+  .entry-page .entry-hero-media {outline-offset:4px; border-radius:50% 50% 21px 21px / 24% 24% 21px 21px}
+  .entry-page .entry-hero {gap:37px}
+  .winter-control {background:#061528cf}
+}
