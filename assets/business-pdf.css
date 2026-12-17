@@ -1,0 +1,36 @@
+/* One shared, year-round link to the public business presentation. */
+a.business-pdf {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 46px;
+  gap: 10px;
+  margin-top: 16px;
+  padding-block: 9px;
+  color: #15283b;
+  font: 500 15px/1.35 Arial, sans-serif;
+  text-decoration: none;
+  scroll-margin-top: 100px;
+}
+a.business-pdf svg { flex: none; color: #90642a; }
+a.business-pdf small { white-space: nowrap; font-size: 12px; color: #795324; }
+a.business-pdf small span { font-size: 15px; }
+a.business-pdf:hover > span { text-decoration: underline; text-underline-offset: 4px; }
+a.business-pdf:focus-visible { outline: 2px solid #875c26; outline-offset: 3px; }
+.calling-card a.business-pdf {
+  margin-top: 12px;
+  border-top: 1px solid #ded5c6;
+  width: 100%;
+  color: var(--ink);
+}
+.calling-card .business-pdf small { margin-left: auto; }
+.entry-situations a.business-pdf { margin-top: 22px; }
+@media (max-width: 440px) {
+  a.business-pdf { font-size: 14px; gap: 8px; }
+  a.business-pdf small { font-size: 11px; }
+}
+@media (max-width: 374px) {
+  a.business-pdf { font-size: 13px; gap: 6px; }
+  a.business-pdf svg { width: 17px; }
+}
