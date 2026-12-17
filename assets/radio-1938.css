@@ -226,3 +226,49 @@
 @media(max-width:460px){
   .postcard .greeting-actions .continue-relay {padding:10px 14px;font-size:13px}
 }
+
+/* Keep the signed card, new thank-you notes and older shared links distinct. */
+.edition .site-header .holiday-anchor[hidden] {display:none}
+.festive .edition .holiday-anchor {color:#eac389}
+.broadcast-copy .wish-sample {
+  display:grid;align-items:center;max-width:620px;min-height:4.2em;
+  margin:16px auto 18px;padding:0 5px;color:#ffedce;
+  font:italic clamp(19px,1.65vw,25px)/1.4 var(--display);text-wrap:balance;
+}
+.relay .open-wish {
+  display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:48px;
+  padding:10px 24px;border:none;border-radius:50px;background:#f3d7a6;color:#071a2e;
+  font:normal 16px/1.3 Arial,sans-serif;cursor:pointer;
+}
+.relay .open-wish span {font-size:21px}
+.relay .open-wish:hover {background:#ffe5bf}
+.relay .open-wish:disabled {cursor:wait;opacity:.85}
+.relay :is(.open-wish,.wishes button):focus-visible,.postcard :focus-visible {
+  outline:2px solid #fff1cc;outline-offset:4px;
+}
+.broadcast .skyline {margin-top:-3.2vw;pointer-events:none}
+.postcard .greeting-copy p.relay-instruction {
+  margin:12px auto 0;max-width:390px;font:14px/1.4 Arial,sans-serif;color:#d4dce7;text-wrap:balance;
+}
+.postcard .greeting-copy .sender {padding-inline:32px}
+@media(min-width:931px) and (max-width:1220px) {
+  .festive .edition .site-header nav {gap:13px;font-size:13px}
+  .festive .edition .site-header {gap:14px;padding-inline:3vw}
+}
+@media(max-width:760px) {
+  .broadcast .skyline {margin-top:0}
+  .broadcast .broadcast-label {font-size:10px;letter-spacing:.09em;text-wrap:balance}
+  .broadcast .broadcast-label::before,.broadcast .broadcast-label::after {width:16px}
+  .broadcast #relay-title {font-size:clamp(33px,8.9vw,46px)}
+  .broadcast-copy .wish-sample {font-size:18px;min-height:7em;margin:10px auto 12px}
+  .broadcast .wishes {gap:7px}
+  .broadcast .wishes button {font-size:13px;padding:8px 12px;min-height:44px}
+  .broadcast .open-wish {font-size:15px;min-height:45px}
+  .broadcast .broadcast-copy>p:not(.broadcast-label){font-size:14px}
+  .postcard .greeting-copy p.relay-instruction {font-size:13px}
+  .postcard .greeting-copy .sender {letter-spacing:.13em}
+}
+@media(max-width:460px) {
+  .broadcast .wishes {max-width:310px}
+  .postcard .post-close {top:7px;right:6px}
+}

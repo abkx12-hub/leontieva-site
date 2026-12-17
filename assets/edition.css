@@ -326,3 +326,23 @@ html:has(.postcard[open]) {overflow:hidden}
   .postcard .sender {margin-bottom:10px}
   .greeting-copy>p:not(.sender){margin-bottom:14px;font-size:14px}
 }
+
+/* The case links directly from its illustrated film frame. */
+.story .cut-frame {
+  display:block;position:relative;isolation:isolate;
+  border-radius:49% 49% 8% 8% / 40% 40% 8% 8%;
+  outline:1px solid #d8b579;outline-offset:8px;overflow:hidden;
+  box-shadow:0 0 0 15px #061729,0 0 0 16px #ba925942;
+}
+.story .cut-frame img {
+  display:block;aspect-ratio:1;width:100%;height:auto;margin:0;outline:0;border-radius:0;box-shadow:none
+}
+.story .cut-frame:focus-visible {outline:3px solid #ffedc8}
+.story .lm-link .read-length {
+  display:inline-block;font:normal 14px/1.2 Arial,sans-serif;
+  padding-left:14px;border-left:1px solid #d6b57f80;color:#ebe1cd;white-space:nowrap
+}
+.story .lm-link {gap:14px}
+@media(max-width:930px) {
+  .story .cut-frame {width:calc(100% - 36px);max-width:460px;margin:10px auto}
+}

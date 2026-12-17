@@ -17,11 +17,20 @@ main>section#contact {
 }
 .contact-channels>a {
   display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
-  background:transparent; color:var(--midnight); border:1px solid #afb5b9;
-  transition:color .18s,background .18s,border-color .18s;
+  color:#fff; background:var(--channel,var(--midnight)); border:0;
+  box-shadow:0 2px 5px #10233712;
+  transition:filter .18s, transform .18s;
 }
+.contact-channels>a[href^="https://t.me/"] {--channel:linear-gradient(155deg,#2aabee,#168cca)}
+.contact-channels>a[href^="https://t.me/"] svg {transform:translateX(-1px);width:26px;height:26px}
+.contact-channels>a[href^="mailto:"] {--channel:linear-gradient(155deg,#ff6756,#c43329)}
+.contact-channels>a[href^="tel:"] {--channel:linear-gradient(155deg,#32c974,#12894b)}
+.contact-channels>a[href^="tel:"] svg {fill:currentColor;stroke-width:.9}
 .contact-channels>a:hover,.contact-channels>a:focus-visible {
-  color:white; background:var(--midnight); border-color:var(--midnight);
+  color:white; filter:brightness(.89); transform:translateY(-2px);
+}
+@media(prefers-reduced-motion:reduce) {
+  .contact-channels>a:is(:hover,:focus-visible) {transform:none}
 }
 .contact-channels a:focus-visible,.lead-form :focus-visible,.contact-dialog button:focus-visible {
   outline:2px solid #335777; outline-offset:3px;

@@ -2,7 +2,7 @@
 (() => {
   const season = document.documentElement.classList.contains('festive');
   const received = new URLSearchParams(location.search).get('wish');
-  if (!season && !['new-year', 'meetings', 'ideas', 'voice'].includes(received)) return;
+  if (!season && !['new-year', 'meetings', 'ideas', 'voice', 'support', 'intro', 'inspiration'].includes(received)) return;
   const card = document.getElementById('postcard');
   const button = document.querySelector('.bauble');
   const relay = document.getElementById('relay');
@@ -86,6 +86,9 @@
   const draftUrl = (to, title, text) =>
     'mailto:' + to + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
   const messages = new Map([
+    ['support', 'Спасибо, что в нужный момент вы были рядом. Пусть в новом году у вас будет много поводов позвонить близким с хорошими новостями.'],
+    ['intro', 'Спасибо, что познакомили меня с замечательным человеком. Пусть и вас в новом году ждёт встреча, которая многое изменит к лучшему.'],
+    ['inspiration', 'Спасибо за идею, которая до сих пор не выходит у меня из головы. Пусть в новом году сбудется и ваша самая смелая задумка!'],
     ['new-year', 'В новом году желаю вам встретить людей, с которыми хочется говорить часами и начинать большие дела. Пусть одна из таких встреч случится уже в январе!'],
     ['meetings', 'Пусть в новом году за одним столом с вами окажутся люди, с которыми захочется начать большое дело.'],
     ['ideas', 'Пусть в 2027 году у вас хватит смелости сказать «да» той самой идее, о которой вы пока говорите только с близкими.'],
@@ -93,6 +96,16 @@
   ]);
   let choice = 'new-year';
   const wishes = [...relay.querySelectorAll('[data-wish]')];
+  const sample = relay.querySelector('.wish-sample');
+  const launch = relay.querySelector('.open-wish');
+  const instruction = card.querySelector('.relay-instruction');
+  let selectedKey = wishes[0].dataset.wish;
+  function selectWish(key) {
+    selectedKey = key;
+    wishes.forEach(wish => wish.setAttribute('aria-pressed', String(wish.dataset.wish === key)));
+    sample.textContent = '«' + messages.get(key) + '»';
+  }
+  selectWish(selectedKey);
   const skip = relay.querySelector('.skip-trip');
   const note = relay.querySelector('.trip-note');
   const car = relay.querySelector('.motor');
@@ -114,21 +127,25 @@
     copy.textContent = 'Скопировать ссылку';
     const personal = choice === 'new-year';
     signature.hidden = !personal;
-    sender.textContent = incoming && !personal ? 'Вам передали микрофон' : 'LEONTIEVA MEDIA';
-    label.textContent = incoming || personal ? 'Поздравить следующего' : 'Выбрать другое пожелание';
+    sender.textContent = incoming && !personal ? 'Вам прислали открытку' : 'LEONTIEVA MEDIA';
+    label.textContent = incoming || personal ? 'Создать свою открытку' : 'Выбрать другой текст';
+    instruction.hidden = !season || (!incoming && personal);
+    instruction.textContent = incoming
+      ? 'Продолжите эстафету. Выберите, кому скажете спасибо, и отправьте свою открытку.'
+      : canShare ? 'Нажмите «Поделиться» и выберите одного человека.' : 'Скопируйте ссылку и отправьте её в личном сообщении.';
     next.hidden = !season;
     const passOn = incoming && season;
     (passOn ? actions : options).append(next);
     copy.hidden = canShare || passOn;
     share.hidden = !canShare || passOn;
     emailWish.hidden = passOn;
-    const invitation = season ? 'Откройте музыкальную открытку и передайте микрофон дальше' : 'Открыть музыкальную открытку';
+    const invitation = season ? 'Откройте музыкальную открытку. Вы тоже можете сказать спасибо тому, кто помог вам в этом году.' : 'Открыть музыкальную открытку';
     emailWish.href = draftUrl('', subject, [subject, greeting.textContent, invitation, postcardUrl()].join('\n\n'));
     if (!card.open) card.showModal();
     card.scrollTop = 0;
   }
   function resetSelection() {
-    wishes.forEach(wish => wish.removeAttribute('aria-pressed'));
+    selectWish(selectedKey);
     relay.classList.remove('on-air');
     note.textContent = atRest;
   }
@@ -143,6 +160,8 @@
   function stopRide() {
     cancelAnimationFrame(frame);
     active = false;
+    launch.disabled = false;
+    launch.innerHTML = 'Открыть и поделиться <span aria-hidden="true">→</span>';
     relay.classList.remove('in-transit');
     skip.firstChild.textContent = 'Открытка от Елены ';
   }
@@ -158,9 +177,9 @@
     resetSelection();
     choice = key;
     active = true;
-    const selected = wishes.find(wish => wish.dataset.wish === choice);
-    selected?.setAttribute('aria-pressed', 'true');
-    if (reduced.matches) { finish(); return; }
+    launch.textContent = 'Открываем…';
+    launch.disabled = true;
+    if (reduced.matches || document.documentElement.classList.contains('effects-off')) { finish(); return; }
     const bounds = relay.querySelector('.broadcast').getBoundingClientRect();
     if (bounds.bottom > innerHeight || bounds.top < 70) {
       street.scrollIntoView({block:'center', behavior:'smooth'});
@@ -174,7 +193,7 @@
     function advance(now) {
       if (!active) return;
       if (start === undefined) start = now;
-      const t = Math.min(1, (now - start) / 3600);
+      const t = Math.min(1, (now - start) / 1650);
       const progress = t * t * (3 - 2 * t);
       paint(progress);
       if (t >= 1) finish();
@@ -184,6 +203,8 @@
   }
   button.hidden = !season;
   relay.hidden = !season;
+  const anchor = document.querySelector('.holiday-anchor');
+  if (anchor) anchor.hidden = !season;
   button.addEventListener('click', () => { stopRide(); show('new-year'); });
   card.querySelector('.post-close').addEventListener('click', () => card.close());
   card.addEventListener('click', event => {
@@ -199,12 +220,14 @@
       if (error.name === 'AbortError') return;
       share.hidden = true;
       copy.hidden = false;
+      instruction.hidden = true;
       help.textContent = 'Скопируйте ссылку и вставьте её в сообщение.';
       copy.focus();
     }
   });
   copy.addEventListener('click', async () => {
     const url = postcardUrl();
+    instruction.hidden = true;
     try {
       await navigator.clipboard.writeText(url);
       copy.textContent = 'Ссылка скопирована';
@@ -229,8 +252,15 @@
     relayTitle.focus({preventScroll:true});
     relay.scrollIntoView({block:'start',behavior:reduced.matches ? 'instant' : 'smooth'});
   });
-  wishes.forEach(wish => wish.addEventListener('click', () => depart(wish.dataset.wish)));
-  car.addEventListener('click', () => { if (!active) depart('meetings'); });
+  wishes.forEach(wish => wish.addEventListener('click', () => {
+    if (active) stopRide();
+    relay.classList.remove('on-air');
+    note.textContent = atRest;
+    paint(0);
+    selectWish(wish.dataset.wish);
+  }));
+  launch.addEventListener('click', () => depart(selectedKey));
+  car.addEventListener('click', () => { if (!active) depart(selectedKey); });
   skip.addEventListener('click', () => { if (active) finish(); else show('new-year'); });
   window.addEventListener('resize', () => { if (relay.classList.contains('on-air')) paint(1); });
   document.addEventListener('keydown', event => {
