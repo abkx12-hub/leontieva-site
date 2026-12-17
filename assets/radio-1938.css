@@ -54,15 +54,15 @@
 }
 .broadcast h2 em {color:#ebc387}
 .broadcast-copy>p:not(.broadcast-label) {
-  max-width:590px;margin:0;line-height:1.48;font-size:clamp(15px,1.2vw,19px);color:#e0e5ed;text-wrap:balance;
+  max-width:670px;margin:0;line-height:1.48;font-size:clamp(15px,1.2vw,19px);color:#e0e5ed;text-wrap:balance;
 }
 .wishes {display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:21px}
-.wishes button,.copy-wish {
+.wishes button,.copy-wish,.share-wish {
   min-height:44px;padding:12px 20px;border:1px solid #c49f61cc;border-radius:50px;
   background:#071a2edd;color:#f4d7a8;font:normal 15px/1.25 Arial,sans-serif;cursor:pointer;
   transition:color .22s,background .22s;
 }
-.wishes button[aria-pressed=true],.wishes button:hover,.copy-wish {color:#061426;background:#eed2a2}
+.wishes button[aria-pressed=true],.wishes button:hover,.copy-wish,.share-wish {color:#061426;background:#eed2a2}
 .street {position:relative;isolation:isolate;overflow:hidden;--tire-base:clamp(13px,1.7vw,28px)}
 .street .skyline {
   width:100%;aspect-ratio:2000/667;position:relative;
@@ -116,7 +116,7 @@
 .postcard .greeting-copy .wish-text {max-width:420px;line-height:1.48;text-wrap:balance}
 .greeting-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .greeting-actions button {font-size:14px;min-height:44px;padding:11px 18px}
-.copy-wish:hover {background:#ffe5bf}
+.copy-wish:hover,.share-wish:hover {background:#ffe5bf}
 .postcard .post-view {height:clamp(170px,48vw,313px);margin-top:clamp(-55px,-7vw,-24px)}
 .continue-relay {margin-top:4px;min-height:40px}
 .manual-link,.copy-help:not(:empty) {display:block;max-width:100%;margin:12px auto 0;font-size:13px;color:#dce5f0}
@@ -153,4 +153,66 @@
   .postcard .post-view {height:26vh;margin-top:-3vh}
   .postcard .greeting-copy>p.wish-text {font-size:14px;line-height:1.36;margin-bottom:12px}
   .postcard .greeting-copy>svg {display:none}
+}
+
+/* The request for a card is independent of the relay and the project form. */
+#relay .request-wish {border:0;max-width:570px;margin:10px auto 0;padding:0 10px}
+#relay .request-wish summary {
+  justify-content:center;gap:12px;padding:18px 0;color:var(--midnight);
+  font:normal 16px/1.42 Arial,sans-serif;letter-spacing:0;
+}
+#relay .request-wish summary svg {flex:none}
+#relay .request-wish summary::after {color:#47576a;font-size:22px}
+#relay .request-wish summary:hover span {text-decoration:underline;text-underline-offset:5px}
+.wish-request {padding:10px 0;min-width:0;color:var(--ink);font-size:15px}
+.wish-address-row {display:flex;gap:10px;margin:8px 0 12px}
+.wish-address-row input {
+  background:#fffefa;border:1px solid #b8bdc3;border-radius:12px;padding:10px 14px;
+  flex:1;min-height:48px;min-width:0;font-size:16px;color:inherit;
+}
+.wish-address-row button,.open-request {
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:12px 20px;
+  border:none;border-radius:48px;background:var(--midnight);color:#fff;font:normal 15px/1.35 Arial,sans-serif;cursor:pointer;
+}
+.wish-address-row button:hover,.open-request:hover {background:#22405c;text-decoration:none}
+#relay .wish-request :is(#wish-hint,.request-status) {font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#relay .wish-request-preview {margin-top:12px;padding-top:18px;border-top:1px solid var(--line)}
+#relay .wish-request-preview .wish-letter {color:var(--ink);overflow-wrap:anywhere}
+#relay .wish-request-preview .request-status {margin:9px 0 0}
+#relay .copy-request {cursor:pointer;min-height:44px;background:none;border:none;color:#273d53;padding:0 10px;text-decoration:underline;text-underline-offset:4px}
+.postcard .greeting-copy .card-signature {
+  color:#f3d296;font:italic 24px/1.2 var(--display);
+  margin:-5px auto 19px;
+}
+.relay-options {display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:center;margin:6px auto 0}
+.relay-options .continue-relay,.email-wish {
+  display:inline-flex;align-items:center;gap:7px;margin:0;min-height:44px;
+  font:normal 14px/1.4 Arial,sans-serif;color:#ffe5b8;
+}
+.relay-options .email-wish:hover {text-underline-offset:4px}
+.postcard .post-view {height:clamp(155px,34dvh,280px);margin-top:-22px}
+.postcard [hidden] {display:none!important}
+@media(max-width:560px) {
+  #relay .request-wish summary {font-size:15px;gap:10px;min-height:52px;text-wrap:balance}
+  .wish-address-row {flex-direction:column}
+  #relay .copy-request {display:block;margin:5px auto}
+  .open-request {width:100%}
+  .postcard .post-view {height:clamp(122px,23dvh,200px);margin-top:-12px}
+  .postcard .sender {letter-spacing:.2em}
+  .relay-options {gap:0 14px}
+  .relay-options .continue-relay,.email-wish {font-size:13px;min-height:41px}
+  .postcard .greeting-copy .card-signature {font-size:21px;margin:0 auto 15px}
+  .postcard .greeting-actions {display:flex;justify-content:center;align-items:center}
+  .postcard .greeting-actions button {min-width:0;font-size:13px;min-height:44px;padding:9px 12px}
+}
+@media(max-width:400px) {
+  .postcard .greeting-actions {display:grid;grid-template-columns:1fr}
+  .postcard .greeting-actions button {min-width:185px}
+  .postcard .relay-options {flex-direction:column;gap:0}
+  .station {letter-spacing:.04em;font-size:9px;padding:0 6px 8px;gap:0 6px}
+  .skip-trip {font-size:12px}
+}
+@media(max-height:700px) {
+  .postcard .post-view {height:125px}
+  .postcard .greeting-copy {padding-top:40px}
 }

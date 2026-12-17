@@ -7,27 +7,37 @@
     const source = campaign.length ? campaign.join(" · ") : form.dataset.source || "site";
     const sourceField = form.querySelector('input[name="source"]');
     if (sourceField) sourceField.value = source;
-    form.addEventListener('input', () => form.querySelector('.draft-preview')?.remove());
+    function edit() {
+      form.classList.remove('is-reviewing');
+      form.querySelector('.draft-preview')?.remove();
+    }
+    form.addEventListener('input', (event) => {
+      event.target.setCustomValidity('');
+      edit();
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const data = new FormData(form);
       for (const field of form.querySelectorAll('[required]')) {
         field.setCustomValidity(field.value.trim() ? '' : 'Заполните это поле.');
-        field.addEventListener('input', () => field.setCustomValidity(''), { once: true });
       }
       if (!form.reportValidity()) return;
-      const name = String(data.get("name") || "").trim();
-      const company = String(data.get("company") || "").trim();
-      const subject = `Запрос с сайта LEONTIEVA — ${company || name}`;
+      const read = key => String(data.get(key) || '').trim();
+      const name = read('name');
+      const topic = read('done') || ({
+        'landing-interview': 'ТВ и интервью',
+        'landing-strategy': 'Стратегия',
+        'landing-support': 'Дополнительные услуги'
+      })[form.dataset.source] || '';
+      const request = read('task');
+      const subject = [topic || 'Обсудить проект', name].join(' — ');
       const body = [
-        `Имя: ${name}`,
-        `Сфера / деятельность: ${company || "не указано"}`,
-        `Тема / запрос: ${String(data.get("task") || "").trim()}`,
-        `Срок: ${String(data.get("deadline") || "").trim() || "не указан"}`,
-        `Формат / бюджет: ${String(data.get("done") || "").trim() || "не указано"}`,
-        `Контакт: ${String(data.get("contact") || "").trim()}`,
-        `Источник: ${source}`,
-      ].join("\n\n");
+        'Елена, здравствуйте!',
+        topic && 'Тема обращения — ' + topic + '.',
+        request || (topic ? 'Свяжитесь со мной, пожалуйста.' : 'Хочу обсудить проект. Свяжитесь со мной, пожалуйста.'),
+        name,
+        'Для связи — ' + read('contact')
+      ].filter(Boolean).join('\n\n');
       let preview = form.querySelector('.draft-preview');
       if (!preview) {
         preview = document.createElement('div');
@@ -35,7 +45,11 @@
         preview.setAttribute('role', 'region');
         preview.setAttribute('aria-label', 'Предварительный просмотр письма');
         preview.setAttribute('aria-live', 'polite');
-        preview.innerHTML = '<h3>Письмо готово к проверке</h3><p>Откройте его в своей почтовой программе и отправьте самостоятельно. Если почта не настроена, скопируйте текст.</p><pre></pre><a class="button button-email" data-open-draft>Открыть письмо в почте ↗</a><button class="copy-draft" type="button">Скопировать текст письма</button><p class="copy-status" role="status"></p>';
+        preview.innerHTML = '<h3 tabindex="-1">Черновик письма</h3><pre></pre><a class="button button-email" data-open-draft>Открыть в почте <span aria-hidden="true">↗</span></a><div class="draft-links"><button class="edit-draft" type="button">Изменить</button><button class="copy-draft" type="button">Скопировать текст</button></div><p class="copy-status" role="status"></p>';
+        preview.querySelector('.edit-draft').addEventListener('click', () => {
+          edit();
+          form.querySelector('[name="name"]').focus();
+        });
         form.append(preview);
         preview.querySelector('[data-open-draft]').addEventListener('click', () => {
           window.dispatchEvent(new CustomEvent('leontieva:contact-intent', { detail: { type: 'email_draft', source, received: false } }));
@@ -52,11 +66,14 @@
       }
       preview.querySelector('pre').textContent = `Кому: ${email}\nТема: ${subject}\n\n${body}`;
       preview.querySelector('[data-open-draft]').href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      form.classList.add('is-reviewing');
+      preview.querySelector('h3').focus({ preventScroll: true });
       const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('effects-off') ? 'instant' : 'smooth';
       const panel = form.closest('.request-scroll');
       if (panel) panel.scrollTo({ top: preview.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 20, behavior });
       else preview.scrollIntoView({ behavior, block: 'center' });
     });
+    form.hidden = false;
   });
 
   document.querySelectorAll('[data-contact-action="email"]').forEach((link) => link.addEventListener("click", () => {

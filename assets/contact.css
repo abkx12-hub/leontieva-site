@@ -1,0 +1,106 @@
+/* A single layout for the four static pages and their enquiry dialog. */
+main>section#contact {
+  position:relative; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center; gap:clamp(32px,7vw,128px); padding:clamp(54px,6vw,105px) var(--gutter);
+  border-top:1px solid #e4dfd6; color:var(--ink); background:#f7f5f0;
+}
+#contact .contact-copy h2 {
+  font:400 clamp(45px,5.1vw,76px)/1.04 var(--display); letter-spacing:-.042em;
+  margin:0; max-width:10em; text-wrap:balance; color:var(--ink);
+}
+#contact .contact-copy .contact-name {
+  margin:clamp(22px,2.2vw,38px) 0 12px;
+  font:normal 16px/1.5 Arial,sans-serif; color:#435161;
+}
+.contact-copy .contact-channels,.contact-dialog .contact-channels {
+  display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:0; max-width:none;
+}
+.contact-channels>a {
+  display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
+  background:transparent; color:var(--midnight); border:1px solid #afb5b9;
+  transition:color .18s,background .18s,border-color .18s;
+}
+.contact-channels>a:hover,.contact-channels>a:focus-visible {
+  color:white; background:var(--midnight); border-color:var(--midnight);
+}
+.contact-channels a:focus-visible,.lead-form :focus-visible,.contact-dialog button:focus-visible {
+  outline:2px solid #335777; outline-offset:3px;
+}
+#contact .lead-form,body .contact-dialog .lead-form {
+  padding:0; min-width:0; background:none; border:0; border-radius:0; color:var(--ink);
+}
+.lead-form[hidden],.lead-form [hidden],.lead-form.is-reviewing :is(.lead-form-grid,.lead-form-footer) {display:none}
+.lead-form .lead-form-grid,.contact-dialog .lead-form .lead-form-grid {grid-template-columns:minmax(0,1fr);gap:18px}
+.lead-form .lead-form-grid label {gap:5px}
+.lead-form .lead-form-grid label>span {font:500 14px/1.45 Arial,sans-serif;color:var(--ink)}
+.lead-form .lead-form-grid small {font-size:13px;color:#626d77;margin-left:5px}
+.lead-form .lead-form-grid :is(input,textarea) {
+  min-width:0; border-radius:10px; border:1px solid #c5c8c7; background:#fffefa;
+  min-height:46px; padding:10px 13px; font:16px/1.46 Arial,sans-serif;color:var(--ink);
+}
+.lead-form .lead-form-grid textarea {max-height:240px;min-height:76px}
+.lead-form .lead-form-grid ::placeholder {color:#69717b;opacity:1}
+.lead-form .lead-form-footer {margin:22px 0 0; display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap}
+.lead-form .lead-form-footer>p {font:normal 13px/1.4 Arial,sans-serif;color:#535e69;margin:0}
+.lead-form .button.button-email {
+  width:auto; min-height:48px; gap:26px; padding:12px 22px; border:0;
+  border-radius:50px; font:500 15px/1.35 Arial,sans-serif;
+  justify-content:center; background:var(--midnight); color:white;
+}
+.lead-form .button.button-email span {font-size:20px;line-height:1}
+.lead-form .button.button-email:hover {background:#1d3c57;text-decoration:none}
+.lead-form .draft-preview {margin:0;padding:0;border:0;min-width:0}
+.lead-form .draft-preview h3 {font:400 29px/1.16 var(--display);letter-spacing:-.025em;outline:0}
+.lead-form .draft-preview pre {
+  font:15px/1.5 Arial,sans-serif; margin:16px 0;
+  background:#fffefa;border:1px solid #d3d4d1;overflow-wrap:anywhere;
+}
+.lead-form .draft-preview p {font:14px/1.45 Arial,sans-serif;margin:8px 0}
+.lead-form .draft-preview .copy-status:empty {margin:0}
+.draft-links {display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.draft-links button {
+  display:inline-block; width:auto; padding:0; background:none;border:0;margin:0;min-height:44px;
+  font:14px/1.35 Arial,sans-serif;cursor:pointer;color:#2c4256;text-decoration:underline;text-underline-offset:4px;
+}
+body .contact-dialog {
+  background:#f9f8f4; border:none; border-radius:26px; width:min(550px,calc(100% - 28px));
+  max-height:calc(100dvh - 32px); box-shadow:0 18px 90px #08192e33;
+}
+body .contact-dialog::backdrop {background:#07172788;backdrop-filter:blur(6px)}
+.contact-dialog .request-header {position:relative;background:none;color:var(--ink);padding:28px 32px 18px;border:0}
+.contact-dialog .request-header #request-title {
+  font:400 36px/1.1 var(--display);letter-spacing:-.035em;margin:0 42px 0 0;color:var(--ink);text-wrap:balance;
+}
+.contact-dialog .request-header .request-close {top:19px;right:16px;color:var(--ink);background:none;border:0}
+.contact-dialog .request-header .request-close:hover {background:#122d440c}
+.contact-dialog .request-scroll {padding:6px 32px 24px;scrollbar-gutter:auto}
+.contact-dialog .contact-channels {
+  padding:14px 32px 20px;justify-content:center;border-top:1px solid #dfdfda;flex:none;
+}
+.contact-dialog .contact-channels>a {width:44px;height:44px}
+@media(max-width:760px) {
+  main>section#contact {display:grid;grid-template-columns:minmax(0,1fr);padding:42px var(--gutter);gap:28px}
+  #contact .contact-copy h2 {font-size:clamp(32px,8.85vw,49px);max-width:none}
+  #contact .contact-copy .contact-name {margin:0;font-size:15px}
+  #contact .contact-copy {display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+  #contact .contact-copy h2 {flex-basis:100%}
+  #contact .contact-channels {gap:8px}
+  #contact .contact-channels>a {width:44px;height:44px}
+}
+@media(max-width:520px) {
+  .lead-form .lead-form-footer {margin:18px 0 0;gap:9px;flex-direction:column}
+  .lead-form .button.button-email {width:100%;gap:17px;font-size:15px}
+  .lead-form .lead-form-grid,.contact-dialog .lead-form .lead-form-grid {gap:14px}
+  .lead-form .lead-form-grid :is(input,textarea) {padding:10px}
+  body .contact-dialog {border-radius:21px;max-height:calc(100dvh - 20px);width:calc(100% - 20px)}
+  .contact-dialog .request-header {padding:22px 20px 14px}
+  .contact-dialog .request-header #request-title {font-size:29px}
+  .contact-dialog .request-header .request-close {top:14px;right:9px}
+  .contact-dialog .request-scroll {padding:6px 20px 18px}
+  .contact-dialog .contact-channels {padding:12px 12px 14px}
+}
+@media(max-height:535px){
+  body .contact-dialog[open] {display:block;overflow:auto}
+  .contact-dialog .request-scroll {overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){.contact-channels>a {transition:none}}

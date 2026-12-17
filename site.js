@@ -14,12 +14,25 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'contact-dialog';
   dialog.setAttribute('aria-labelledby', 'request-title');
-  dialog.setAttribute('aria-describedby', 'request-description');
-  dialog.innerHTML = '<header class="request-header"><p class="request-kicker">Елена Леонтьева · на связи</p><h2 id="request-title" tabindex="-1">Расскажите о задаче.</h2><p id="request-description">Елена уточнит задачу, состав работы и полную цену до оплаты.</p><button class="request-close" type="button" aria-label="Закрыть окно обращения">×</button></header><div class="request-scroll"></div><div class="request-direct"><span>Или напрямую</span><a class="channel-telegram" href="https://t.me/leontevalena" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a class="channel-email" href="mailto:pr@leontieva-media.ru">Почта ↗</a><a class="channel-phone" href="tel:+79689103319">Телефон ↗</a></div>';
+  dialog.innerHTML = '<header class="request-header"><h2 id="request-title" tabindex="-1">Обсудить проект</h2><button class="request-close" type="button" aria-label="Закрыть окно обращения">×</button></header><div class="request-scroll"></div>';
+  dialog.append(document.querySelector('#contact .contact-channels').cloneNode(true));
   document.body.append(dialog);
   const scrollArea = dialog.querySelector('.request-scroll');
   const title = dialog.querySelector('#request-title');
-  let previousChoice = '';
+  const topic = form.elements.namedItem('done');
+  const topics = {
+    'Участие на ТВ': 'Обсудить эфир',
+    'Видеоинтервью': 'Обсудить интервью',
+    'Публичная позиция': 'Обсудить выступление',
+    'Коммуникации проекта': 'Обсудить проект',
+    'Репутация и публичность': 'Обсудить стратегию'
+  };
+  function setTopic(value) {
+    if (topic.value === value) return;
+    topic.value = value;
+    form.classList.remove('is-reviewing');
+    form.querySelector('.draft-preview')?.remove();
+  }
   let opener;
   let placeholder;
   let originalScroll = 0;
@@ -30,6 +43,7 @@
     dialog.close();
     placeholder?.replaceWith(form);
     placeholder = null;
+    setTopic('');
     document.documentElement.classList.remove('contact-modal-open');
     dialog.classList.remove('is-closing');
     window.scrollTo({ top: originalScroll, behavior: 'instant' });
@@ -44,13 +58,8 @@
     }
   }
   document.querySelectorAll('a[href="#contact"]').forEach(link => link.addEventListener('click', event => {
-    const format = link.dataset.format;
-    const field = form.querySelector('[name="done"]');
-    if (field && (format || (previousChoice && field.value === previousChoice))) {
-      if (field.value !== (format || '')) form.querySelector('.draft-preview')?.remove();
-      field.value = format || '';
-      previousChoice = field.value;
-    }
+    const format = link.dataset.format || '';
+    setTopic(format);
     // Native anchors remain the fallback when the browser lacks modal dialogs.
     if (typeof dialog.showModal !== 'function') return;
     event.preventDefault();
@@ -58,7 +67,7 @@
     closeMenu();
     opener = link;
     originalScroll = window.scrollY;
-    title.textContent = link.dataset.title || (format === 'Участие на ТВ' ? 'Обсудим участие на ТВ.' : format === 'Видеоинтервью' ? 'Обсудим интервью.' : 'Расскажите о задаче.');
+    title.textContent = link.dataset.title || topics[format] || document.getElementById('contact-title').textContent;
     placeholder = document.createElement('div');
     placeholder.setAttribute('aria-hidden', 'true');
     placeholder.style.height = form.getBoundingClientRect().height + 'px';

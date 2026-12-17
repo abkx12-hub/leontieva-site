@@ -1,6 +1,8 @@
-// The seasonal class is set in the head using Moscow time. No media loads in the off-season.
+// Shared cards stay available by direct link after the seasonal decorations disappear.
 (() => {
-  if (!document.documentElement.classList.contains('festive')) return;
+  const season = document.documentElement.classList.contains('festive');
+  const received = new URLSearchParams(location.search).get('wish');
+  if (!season && !['new-year', 'meetings', 'ideas', 'voice'].includes(received)) return;
   const card = document.getElementById('postcard');
   const button = document.querySelector('.bauble');
   const relay = document.getElementById('relay');
@@ -26,7 +28,7 @@
       control.setAttribute('aria-pressed', String(on));
       control.firstElementChild.textContent = on ? 'Ⅱ' : '▶';
       control.lastElementChild.textContent = on ? 'Пауза' : (short ? 'Музыка' : label);
-      control.hidden = false;
+      control.hidden = !season && short;
     });
   }
   function play() {
@@ -59,7 +61,8 @@
     if (!tried && !muted) play();
     tried = true;
   }
-  visibility();
+  if (season) visibility();
+  else tried = true;
   document.addEventListener('visibilitychange', visibility);
   window.addEventListener('pagehide', () => track.pause());
   document.querySelectorAll('a[href="#contact"]').forEach(link =>
@@ -71,8 +74,17 @@
   const help = card.querySelector('.copy-help');
   const manual = card.querySelector('.manual-link');
   const next = card.querySelector('.continue-relay');
+  const share = card.querySelector('.share-wish');
+  const emailWish = card.querySelector('.email-wish');
+  const canShare = typeof navigator.share === 'function';
+  const signature = card.querySelector('.card-signature');
+  const sender = card.querySelector('.sender');
+  const label = card.querySelector('.relay-again');
+  const subject = 'С Новым 2027 годом!';
+  const draftUrl = (to, title, text) =>
+    'mailto:' + to + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
   const messages = new Map([
-    ['new-year', 'Пусть важные слова будут услышаны, а случайные встречи станут началом большого дела.'],
+    ['new-year', 'В новом году желаю вам встретить людей, с которыми хочется говорить часами и начинать большие дела. Пусть одна из таких встреч случится уже в январе!'],
     ['meetings', 'Пусть в новом году за одним столом с вами окажутся люди, с которыми захочется начать большое дело.'],
     ['ideas', 'Пусть в 2027 году у вас хватит смелости сказать «да» той самой идее, о которой вы пока говорите только с близкими.'],
     ['voice', 'Пусть в новом году вас услышат именно те, кому так важно узнать вашу историю.']
@@ -85,20 +97,30 @@
   const wheels = car.querySelectorAll('.lmcar-wheel');
   const street = relay.querySelector('.street');
   let frame = 0, active = false;
-  const arrival = 'Микрофон у вас · 2027';
+  const arrival = 'Открытка готова';
   const atRest = note.textContent;
   const postcardUrl = () => {
     const url = new URL('/', location.origin);
     url.searchParams.set('wish', choice);
     return url.href;
   };
-  function show(key) {
+  function show(key, incoming = false) {
     choice = messages.has(key) ? key : 'new-year';
     greeting.textContent = messages.get(choice);
     help.textContent = '';
     manual.hidden = true;
     copy.textContent = 'Скопировать ссылку';
+    const personal = choice === 'new-year';
+    signature.hidden = !personal;
+    sender.textContent = incoming && !personal ? 'Вам передали микрофон' : 'LEONTIEVA MEDIA';
+    label.textContent = incoming || personal ? 'Поздравить следующего' : 'Выбрать другое пожелание';
+    next.hidden = !season;
+    copy.hidden = canShare;
+    share.hidden = !canShare;
+    const invitation = season ? 'Откройте музыкальную открытку и передайте микрофон дальше' : 'Открыть музыкальную открытку';
+    emailWish.href = draftUrl('', subject, [subject, greeting.textContent, invitation, postcardUrl()].join('\n\n'));
     if (!card.open) card.showModal();
+    card.scrollTop = 0;
   }
   function resetSelection() {
     wishes.forEach(wish => wish.removeAttribute('aria-pressed'));
@@ -117,7 +139,7 @@
     cancelAnimationFrame(frame);
     active = false;
     relay.classList.remove('in-transit');
-    skip.firstChild.textContent = 'Открыть сразу ';
+    skip.firstChild.textContent = 'Открытка от Елены ';
   }
   function finish() {
     stopRide();
@@ -155,8 +177,8 @@
     }
     frame = requestAnimationFrame(advance);
   }
-  button.hidden = false;
-  relay.hidden = false;
+  button.hidden = !season;
+  relay.hidden = !season;
   button.addEventListener('click', () => { stopRide(); show('new-year'); });
   card.querySelector('.post-close').addEventListener('click', () => card.close());
   card.addEventListener('click', event => {
@@ -165,12 +187,23 @@
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
         event.clientY < bounds.top || event.clientY > bounds.bottom) card.close();
   });
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.share({ title: subject, text: subject + ' Музыкальная открытка для вас', url: postcardUrl() });
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      share.hidden = true;
+      copy.hidden = false;
+      help.textContent = 'Скопируйте ссылку и вставьте её в сообщение.';
+      copy.focus();
+    }
+  });
   copy.addEventListener('click', async () => {
     const url = postcardUrl();
     try {
       await navigator.clipboard.writeText(url);
       copy.textContent = 'Ссылка скопирована';
-      help.textContent = 'Вставьте ссылку в сообщение близким или коллегам.';
+      help.textContent = 'Вставьте ссылку в сообщение тому, кого хотите поздравить.';
     } catch {
       manual.value = url;
       manual.hidden = false;
@@ -193,7 +226,7 @@
   });
   wishes.forEach(wish => wish.addEventListener('click', () => depart(wish.dataset.wish)));
   car.addEventListener('click', () => { if (!active) depart('meetings'); });
-  skip.addEventListener('click', () => { if (active) finish(); else show(choice); });
+  skip.addEventListener('click', () => { if (active) finish(); else show('new-year'); });
   window.addEventListener('resize', () => { if (relay.classList.contains('on-air')) paint(1); });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && active) { stopRide(); resetSelection(); paint(0); }
@@ -207,6 +240,38 @@
     const bounds = relay.getBoundingClientRect();
     if (bounds.bottom < 0 || bounds.top > innerHeight) { stopRide(); resetSelection(); paint(0); }
   }, {passive:true});
-  const received = new URLSearchParams(location.search).get('wish');
-  if (messages.has(received)) show(received);
+  // One optional reply address, kept in the page only. No form submission to the server.
+  const request = relay.querySelector('.wish-request');
+  const address = request.querySelector('input');
+  const preview = request.querySelector('.wish-request-preview');
+  const letter = preview.querySelector('.wish-letter');
+  const openRequest = preview.querySelector('.open-request');
+  const copyStatus = preview.querySelector('.request-status');
+  const recipient = 'pr@leontieva-media.ru';
+  function resetRequest() {
+    preview.hidden = true;
+    letter.textContent = '';
+    copyStatus.textContent = '';
+    openRequest.removeAttribute('href');
+  }
+  address.addEventListener('input', resetRequest);
+  request.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!request.reportValidity()) return;
+    const message = 'Елена, здравствуйте! Пришлите, пожалуйста, новогоднюю открытку на адрес ' + address.value.trim() + '. Спасибо!';
+    letter.textContent = message;
+    openRequest.href = draftUrl(recipient, 'Новогодняя открытка от Елены', message);
+    preview.hidden = false;
+    openRequest.focus({ preventScroll: true });
+    preview.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
+  });
+  preview.querySelector('.copy-request').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(letter.textContent);
+      copyStatus.textContent = 'Текст скопирован. Отправьте его на ' + recipient;
+    } catch {
+      copyStatus.textContent = 'Выделите текст и отправьте его на ' + recipient;
+    }
+  });
+  if (messages.has(received)) show(received, true);
 })();

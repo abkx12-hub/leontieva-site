@@ -8,8 +8,8 @@
 <meta name="description" content="Стратегические коммуникации, репутация и медиапродюсирование. ТВ, интервью и публичное позиционирование. Личное участие Елены и Павла Леонтьевых.">
 <link rel="icon" href="/lm-icon.jpg">
 <link rel="stylesheet" href="/styles.css?v=20261001-buttons">
-<script src="/site.js?v=20261217-edition" defer></script>
-<script src="/lead-form.js?v=20261001-buttons" defer>
+<script src="/site.js?v=20261217-short" defer></script>
+<script src="/lead-form.js?v=20261217-short" defer>
 </script>
 <link rel="canonical" href="https://leontieva.media/">
 <meta property="og:title" content="Стратегические коммуникации и медиа — LEONTIEVA MEDIA">
@@ -25,8 +25,9 @@
 <link rel="stylesheet" href="/assets/new-year-2027.css?v=20261217-6">
 <script src="/assets/new-year-2027.js?v=20261217-6"></script>
 <link rel="stylesheet" href="/assets/edition.css?v=20261217-3">
-<link rel="stylesheet" href="/assets/radio-1938.css?v=1">
-<script defer src="/assets/radio-1938.js?v=1"></script>
+<link rel="stylesheet" href="/assets/radio-1938.css?v=2">
+<script defer src="/assets/radio-1938.js?v=2"></script>
+<link rel="stylesheet" href="/assets/contact.css?v=1">
 </head>
 <body class="edition">
 <a class="skip-link" href="#main-content">К содержанию</a>
@@ -142,8 +143,8 @@
       <div class="broadcast-copy">
         <p class="broadcast-label">Новогодняя эстафета</p>
         <h2 id="relay-title" tabindex="-1">Передайте <em>микрофон</em></h2>
-        <p>Выберите пожелание. Автомобиль доставит его в&nbsp;студию, а&nbsp;вы получите открытку для&nbsp;друзей или&nbsp;коллег.</p>
-        <div class="wishes" role="group" aria-label="Выберите пожелание и запустите автомобиль">
+        <p>Кто помог вам в&nbsp;этом году? Нажмите на&nbsp;пожелание и&nbsp;отправьте этому человеку музыкальную открытку. Он&nbsp;сможет поздравить следующего.</p>
+        <div class="wishes" role="group" aria-label="Выберите пожелание, чтобы открыть музыкальную открытку">
           <button type="button" data-wish="meetings">Важных встреч</button>
           <button type="button" data-wish="ideas">Смелых идей</button>
           <button type="button" data-wish="voice">Быть услышанным</button>
@@ -152,7 +153,7 @@
       <div class="street">
         <div class="skyline" aria-hidden="true"><i></i></div>
         <div class="road" aria-hidden="true"></div>
-        <button type="button" class="motor" aria-label="Запустить автомобиль с пожеланием" title="Поехать в студию">
+        <button type="button" class="motor" aria-label="Открыть открытку о важных встречах" title="Пожелать важных встреч">
           <svg class="lmcar" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 436 152" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="lmcar-enamel" x1="0" y1="0" x2=".08" y2="1">
@@ -244,9 +245,26 @@
       </div>
       <div class="station">
         <span aria-live="polite" class="trip-note">Нью-Йорк · Декабрь 1938</span>
-        <button class="skip-trip" type="button">Открыть сразу <span aria-hidden="true">↗</span></button>
+        <button class="skip-trip" type="button">Открытка от Елены <span aria-hidden="true">↗</span></button>
       </div>
     </div>
+    <details class="request-wish">
+      <summary><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>Хочу поздравление от Елены на почту</span></summary>
+      <form class="wish-request" method="post">
+        <label for="wish-address">Куда прислать открытку?</label>
+        <div class="wish-address-row">
+          <input id="wish-address" type="email" autocomplete="email" autocapitalize="none" placeholder="Ваша почта" required maxlength="160" aria-describedby="wish-hint">
+          <button type="submit">Подготовить запрос</button>
+        </div>
+        <p id="wish-hint">Проверьте текст и отправьте письмо Елене из своей почты.</p>
+        <div class="wish-request-preview" hidden>
+          <p class="wish-letter"></p>
+          <a class="open-request" href="mailto:pr@leontieva-media.ru">Открыть в почте <span aria-hidden="true">↗</span></a>
+          <button type="button" class="copy-request">Скопировать текст</button>
+          <p class="request-status" role="status"></p>
+        </div>
+      </form>
+    </details>
   </section>
 
   <section id="cases" class="story" aria-labelledby="case-title-editorial-case">
@@ -297,7 +315,7 @@
     <div class="formats">
       <details id="process" open>
         <summary>С чего начать?</summary>
-        <p>Расскажите о компании, задаче и аудитории. Укажите срок и ориентир бюджета. На первом знакомстве уточним запрос и предложим формат. К работе над стратегией и материалами приступаем, когда вы утвердите объём и стоимость заказа.</p>
+        <p>Напишите Елене, как с вами связаться. При знакомстве обсудим задачу и предложим формат. Работу над стратегией и материалами начнём после согласования объёма и стоимости.</p>
       </details>
       <details>
         <summary>Как формируется цена?</summary>
@@ -314,55 +332,44 @@
       </details>
     </div>
   </section>
-<section class="contact-section" id="contact">
-<div class="contact-copy">
-<p class="folio">Контакты</p>
-<h2>Обсудить <em>проект</em></h2>
-<p>Укажите задачу, целевую аудиторию и желаемый срок. Мы предложим формат работы и состав первого этапа.</p>
-<div class="contact-channels" aria-label="Связаться с Еленой">
-<a class="contact-channel channel-telegram" href="https://t.me/leontevalena" target="_blank" rel="noopener noreferrer"><span class="contact-channel-top"><strong>Написать в Telegram</strong><span aria-hidden="true">↗</span></span><span class="contact-channel-detail">Елена · @leontevalena</span></a>
-<a class="contact-channel channel-email" href="mailto:pr@leontieva-media.ru" data-contact-action="email"><span class="contact-channel-top"><strong>Написать на почту</strong><span aria-hidden="true">↗</span></span><span class="contact-channel-detail">pr@leontieva-media.ru</span></a>
-<a class="contact-channel channel-phone" href="tel:+79689103319"><span class="contact-channel-top"><strong>Позвонить Елене</strong><span aria-hidden="true">↗</span></span><span class="contact-channel-detail">+7 968 910-33-19</span></a>
-</div>
-<p class="contact-channel-note">Выберите удобный способ связи. Форма поможет составить письмо, которое вы отправите из своей почтовой программы.</p>
-</div>
-<form class="lead-form" data-lead-form data-source="home-contact">
-<div class="lead-form-heading">
-<p class="contact-label">Сообщение Елене</p>
-<p>Достаточно нескольких строк. Сначала покажем текст письма здесь. Затем вы сможете открыть его в почте и отправить самостоятельно.</p>
-</div>
-<div class="lead-form-grid">
-<label>
-<span>Имя *</span>
-<input name="name" autocomplete="name" required>
-</label>
-<label>
-<span>Чем занимаетесь *</span>
-<input name="company" autocomplete="organization" required>
-</label>
-<label class="lead-form-wide">
-<span>Ваша задача *</span>
-<textarea name="task" rows="3" required></textarea>
-</label>
-<label class="lead-form-wide">
-<span>Формат или бюджет</span>
-<input name="done" placeholder="Например: интервью на ТВ">
-</label>
-<label>
-<span>Когда удобно</span>
-<input name="deadline" placeholder="Если есть важная дата">
-</label>
-<label>
-<span>Как связаться *</span>
-<input autocomplete="email" name="contact" placeholder="Почта, телефон или мессенджер" required>
-</label>
-</div>
-<input type="hidden" name="source">
-<div class="lead-form-footer">
-<button class="button button-email" type="submit">Подготовить письмо <span aria-hidden="true">↗</span></button>
-<p>Форма ничего не сохраняет на сайте.</p>
-</div>
-</form>
+<section class="contact-section" id="contact" aria-labelledby="contact-title">
+  <div class="contact-copy">
+    <h2 id="contact-title">Обсудить проект</h2>
+    <p class="contact-name">Елена Леонтьева</p>
+    <div class="contact-channels" role="group" aria-label="Связаться с Еленой напрямую">
+      <a href="https://t.me/leontevalena" target="_blank" rel="noopener noreferrer" aria-label="Написать Елене в Telegram" title="Telegram · @leontevalena">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="currentColor"><path d="M21.58 3.1c-.34-.2-.87-.1-1.47.13L2.4 10.12c-1.18.46-1.18 1.16-.24 1.46l4.61 1.49 10.65-6.7c.48-.3.89-.13.52.2l-8.61 7.87-.34 4.52c.47 0 .67-.2.96-.49l2.3-2.24 4.78 3.52c.9.49 1.52.23 1.74-.84l3.15-14.17c.18-.8.03-1.42-.34-1.64Z"/></svg>
+      </a>
+      <a href="mailto:pr@leontieva-media.ru" data-contact-action="email" aria-label="Написать Елене по почте" title="pr@leontieva-media.ru">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><rect x="2.25" y="4.65" width="19.5" height="14.7" rx="2.6"/><path d="m3 6 9 7 9-7"/></svg>
+      </a>
+      <a href="tel:+79689103319" aria-label="Позвонить Елене" title="+7 968 910-33-19">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 2.8c.55.04 1 .43 1.16.96l1.02 3.57c.16.55.01 1.07-.4 1.48l-1.63 1.67a15 15 0 0 0 5.78 5.77l1.68-1.64c.4-.4.92-.56 1.46-.4l3.57 1.02c.56.16.92.61.96 1.16l.08 2.59c.04 1.44-1.07 2.53-2.5 2.38C10.2 20.5 3.5 13.8 2.64 5.22c-.15-1.43.94-2.54 2.38-2.5Z"/></svg>
+      </a>
+    </div>
+  </div>
+  <form class="lead-form" data-lead-form data-source="home-contact" aria-label="Письмо Елене" method="post" hidden>
+    <div class="lead-form-grid">
+      <label>
+        <span>Имя или компания</span>
+        <input name="name" autocomplete="name" maxlength="100" required>
+      </label>
+      <label>
+        <span>Как с вами связаться</span>
+        <input name="contact" placeholder="Телефон, почта или Telegram" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="150" required>
+      </label>
+      <label>
+        <span>Пожелания <small>необязательно</small></span>
+        <textarea name="task" rows="2" maxlength="700" placeholder="Что хотите обсудить?"></textarea>
+      </label>
+    </div>
+    <input type="hidden" name="done">
+    <input type="hidden" name="source">
+    <div class="lead-form-footer">
+      <button class="button button-email" type="submit">Подготовить письмо <span aria-hidden="true">→</span></button>
+      <p>Отправите из своей почты.</p>
+    </div>
+  </form>
 </section>
 </main>
 <footer>
@@ -377,13 +384,18 @@
     <svg aria-hidden="true" viewBox="0 0 32 32" width="24" height="24" fill="currentColor"><path d="m16 0 1.35 12.74 8.55-6.64-6.64 8.55L32 16l-12.74 1.35 6.64 8.55-8.55-6.64L16 32l-1.35-12.74L6.1 25.9l6.64-8.55L0 16l12.74-1.35L6.1 6.1l8.55 6.64Z"/></svg>
     <h2 id="holiday-title">С Новым <em>2027 годом!</em></h2>
     <p class="wish-text">Пусть важные слова будут услышаны,<br>а&nbsp;случайные встречи станут началом<br>большого дела.</p>
+    <p class="card-signature">Елена Леонтьева</p>
     <div class="greeting-actions">
       <button type="button" class="jingle" data-radio hidden><span aria-hidden="true">▶</span> <span>Включить музыку</span></button>
       <button type="button" class="copy-wish">Скопировать ссылку</button>
+      <button type="button" class="share-wish" hidden>Поделиться открыткой</button>
     </div>
     <div class="copy-help" role="status" aria-live="polite"></div>
     <input class="manual-link" hidden readonly aria-label="Ссылка на открытку">
-    <button class="continue-relay" type="button">Передать микрофон дальше <span aria-hidden="true">→</span></button>
+    <div class="relay-options">
+      <a class="email-wish" href="mailto:">Отправить по почте <span aria-hidden="true">↗</span></a>
+      <button class="continue-relay" type="button"><span class="relay-again">Выбрать другое пожелание</span> <span aria-hidden="true">→</span></button>
+    </div>
   </div>
   <div class="post-view" aria-hidden="true"></div>
 </dialog>
