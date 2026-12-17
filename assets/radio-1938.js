@@ -74,6 +74,8 @@
   const help = card.querySelector('.copy-help');
   const manual = card.querySelector('.manual-link');
   const next = card.querySelector('.continue-relay');
+  const actions = card.querySelector('.greeting-actions');
+  const options = card.querySelector('.relay-options');
   const share = card.querySelector('.share-wish');
   const emailWish = card.querySelector('.email-wish');
   const canShare = typeof navigator.share === 'function';
@@ -115,8 +117,11 @@
     sender.textContent = incoming && !personal ? 'Вам передали микрофон' : 'LEONTIEVA MEDIA';
     label.textContent = incoming || personal ? 'Поздравить следующего' : 'Выбрать другое пожелание';
     next.hidden = !season;
-    copy.hidden = canShare;
-    share.hidden = !canShare;
+    const passOn = incoming && season;
+    (passOn ? actions : options).append(next);
+    copy.hidden = canShare || passOn;
+    share.hidden = !canShare || passOn;
+    emailWish.hidden = passOn;
     const invitation = season ? 'Откройте музыкальную открытку и передайте микрофон дальше' : 'Открыть музыкальную открытку';
     emailWish.href = draftUrl('', subject, [subject, greeting.textContent, invitation, postcardUrl()].join('\n\n'));
     if (!card.open) card.showModal();

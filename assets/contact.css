@@ -52,7 +52,7 @@ main>section#contact {
 .lead-form .draft-preview {margin:0;padding:0;border:0;min-width:0}
 .lead-form .draft-preview h3 {font:400 29px/1.16 var(--display);letter-spacing:-.025em;outline:0}
 .lead-form .draft-preview pre {
-  font:15px/1.5 Arial,sans-serif; margin:16px 0;
+  font:15px/1.45 Arial,sans-serif; margin:14px 0;max-height:none;overflow:visible;
   background:#fffefa;border:1px solid #d3d4d1;overflow-wrap:anywhere;
 }
 .lead-form .draft-preview p {font:14px/1.45 Arial,sans-serif;margin:8px 0}

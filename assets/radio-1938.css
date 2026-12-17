@@ -216,3 +216,13 @@
   .postcard .post-view {height:125px}
   .postcard .greeting-copy {padding-top:40px}
 }
+
+/* A recipient chooses their own greeting before sharing it with the next person. */
+.greeting-actions .continue-relay {
+  margin:0;min-height:44px;border:0;border-radius:50px;
+  background:#eed2a2;color:#061426;padding:11px 17px;
+}
+.greeting-actions .continue-relay:hover {background:#ffe5bf;text-decoration:none}
+@media(max-width:460px){
+  .postcard .greeting-actions .continue-relay {padding:10px 14px;font-size:13px}
+}

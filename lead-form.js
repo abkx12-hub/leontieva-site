@@ -33,11 +33,9 @@
       const subject = [topic || 'Обсудить проект', name].join(' — ');
       const body = [
         'Елена, здравствуйте!',
-        topic && 'Тема обращения — ' + topic + '.',
         request || (topic ? 'Свяжитесь со мной, пожалуйста.' : 'Хочу обсудить проект. Свяжитесь со мной, пожалуйста.'),
-        name,
-        'Для связи — ' + read('contact')
-      ].filter(Boolean).join('\n\n');
+        name + '\n' + read('contact')
+      ].join('\n\n');
       let preview = form.querySelector('.draft-preview');
       if (!preview) {
         preview = document.createElement('div');
