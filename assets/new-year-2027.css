@@ -1,0 +1,93 @@
+.new-year-banner[hidden] {
+  display: none;
+}
+
+.new-year-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 102px;
+  overflow: hidden;
+  padding: 13px var(--pad, 24px);
+  background: linear-gradient(108deg, #3b1e2b 12%, #522a37 61%, #271820);
+  border-block: 1px solid #cfac763d;
+  color: #fcf2e3;
+}
+
+.new-year-banner::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: 0 5% 0 auto;
+  width: min(51%, 510px);
+  background: url("./new-year-2027.webp") center right / contain no-repeat;
+  pointer-events: none;
+}
+
+.new-year-banner__copy {
+  max-width: 54%;
+}
+
+.new-year-banner .new-year-banner__title {
+  margin: 0 0 4px;
+  color: inherit;
+  font: normal clamp(24px, 3.4vw, 39px)/1.1 Georgia, serif;
+}
+
+.new-year-banner .new-year-banner__link {
+  display: inline-block;
+  min-height: 26px;
+  padding-block: 4px;
+  color: #f4d9ab;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.new-year-banner__link:focus-visible {
+  outline: 2px solid #f4d9ab;
+  outline-offset: 3px;
+}
+
+.new-year-banner--card {
+  min-height: 88px;
+  margin-block: 14px;
+  padding-inline: 14px;
+  border-radius: 10px;
+}
+
+.new-year-banner--card::after {
+  right: 0;
+  width: 42%;
+}
+
+.new-year-banner--card .new-year-banner__copy {
+  max-width: 64%;
+}
+
+.new-year-banner--card .new-year-banner__title {
+  font-size: 25px;
+}
+
+@media (max-width: 760px) {
+  .new-year-banner {
+    min-height: 92px;
+  }
+
+  .new-year-banner::after {
+    right: -3%;
+    width: 46%;
+  }
+
+  .new-year-banner__copy {
+    max-width: 62%;
+  }
+
+  .new-year-banner .new-year-banner__link {
+    min-height: 32px;
+    font-size: 13px;
+  }
+}
