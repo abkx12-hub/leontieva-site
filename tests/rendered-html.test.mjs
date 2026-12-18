@@ -97,17 +97,19 @@ async function visit(query) {
   });
   const link = anchor(formURL + "?lm_source=fallback"), icons = channels.map(anchor);
   link.dataset.topic = "Обсудить проект";
+  const navigation = ["/interview/", "/strategy/#team", "/?source=card", "/assets/info.pdf", "https://leontev.pro/"]
+    .map(path => anchor(new URL(path, "https://leontieva.media/").href));
   const location = new URL("https://leontieva.media/?" + query);
   vm.runInNewContext(script, {
     URL, URLSearchParams,
     CustomEvent: class { constructor(type, { detail }) { this.type = type; this.detail = detail; } },
     document: {
-      querySelectorAll: selector => selector === ".contact-channels a[href]" ? icons : [],
+      querySelectorAll: selector => selector === ".contact-channels a[href]" ? icons : selector.startsWith('a[href^="/"]') ? navigation : [],
       querySelector: selector => selector === "[data-lead-form]" ? link : null,
     },
     window: { location, dispatchEvent: event => events.push(event) },
   });
-  return { link, icons, events };
+  return { link, icons, events, navigation };
 }
 
 test("passes only campaign, page and topic to the application form", async () => {
@@ -119,6 +121,17 @@ test("passes only campaign, page and topic to the application form", async () =>
   assert.equal(topic.searchParams.get("lm_source"), "source=test · Главная · Участие на ТВ");
   const campaign = await visit("utm_source=press&utm_medium=print&utm_campaign=expo");
   assert.match(new URL(campaign.link.href).searchParams.get("lm_source"), /press.*print.*expo/);
+});
+
+test("new tabs inherit only allowed tags on internal pages, preserving anchors and explicit sources", async () => {
+  const { navigation } = await visit("source=expo&utm_medium=qr&token=private");
+  const targets = navigation.map(a => new URL(a.href));
+  assert.equal(targets[0].search, "?source=expo&utm_medium=qr");
+  assert.equal(targets[1].search, targets[0].search);
+  assert.equal(targets[1].hash, "#team");
+  assert.equal(targets[2].search, "?source=card&utm_medium=qr");
+  assert.equal(targets[3].search, "");
+  assert.equal(targets[4].search, "");
 });
 
 test("clicks on Telegram, email and phone are intents, never received messages", async () => {

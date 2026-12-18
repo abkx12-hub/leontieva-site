@@ -1,7 +1,7 @@
 (() => {
   const email = "pr@leontieva-media.ru";
   // Read only short campaign tags. Visitor answers stay inside Yandex Forms.
-  // Never copy a full URL, search query, click identifier or form data to storage.
+  // Never forward the entire URL, search query, click identifiers or answers.
   const pageNames = {
     '/': 'Главная', '/card/': 'Визитка Елены', '/interview/': 'ТВ и интервью',
     '/support/': 'Дополнительные услуги', '/strategy/': 'Стратегия',
@@ -9,7 +9,6 @@
   };
   const path = window.location.pathname.replace(/index\.html$/, '');
   const page = pageNames[path] || 'LEONTIEVA MEDIA';
-  const key = 'lm.visit.v1';
   const keys = ['source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   function campaign(search) {
     const params = new URLSearchParams(search);
@@ -37,23 +36,21 @@
         tags.set('source', host);
       }
     }
-    // Keep only non-personal tags across internal navigation in this tab.
-    const now = Date.now();
-    const fromCard = internal && ref.pathname === '/card/' && tags.get('source') === 'card';
-    if (fromCard) {
-      const original = campaign(ref.search);
-      for (const [name, value] of original) if (name !== 'source' && !tags.has(name)) tags.set(name, value);
+    if (!tags.toString() && path === '/card/') tags.set('source', 'card');
+
+    // A new tab with noreferrer inherits neither the referrer nor tab storage.
+    // Carry only the filtered tags to known internal pages, never to a file,
+    // messenger, outside site or local #contact trigger. No cookies or storage.
+    if (tags.toString()) {
+      document.querySelectorAll('a[href^="/"], a[href^="https://leontieva.media/"]').forEach(link => {
+        const destination = new URL(link.href);
+        if (destination.origin !== window.location.origin || !pageNames[destination.pathname]) return;
+        for (const [name, value] of tags) {
+          if (!destination.searchParams.has(name)) destination.searchParams.set(name, value);
+        }
+        link.href = destination.href;
+      });
     }
-    try {
-      const store = window.sessionStorage;
-      if (!tags.toString() && (internal || window.performance?.getEntriesByType?.('navigation')[0]?.type === 'reload')) {
-        const saved = JSON.parse(store.getItem(key) || 'null');
-        if (saved && saved.until > now) tags = campaign(saved.tags);
-      }
-      if (!tags.toString() && path === '/card/') tags.set('source', 'card');
-      if (tags.toString()) store.setItem(key, JSON.stringify({tags: tags.toString(), until: now + 1800000}));
-      else store.removeItem(key);
-    } catch { /* Private browsing can disable storage. Current URL tags still work. */ }
     const codes = Array.from(tags, ([name, value]) => name + '=' + value);
     if (tags.get('source') === 'card') codes.unshift('визитка Елены');
     if (tags.get('source') === 'new-year') codes.unshift('новогодняя открытка');
