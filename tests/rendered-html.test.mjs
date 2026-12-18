@@ -161,3 +161,22 @@ test("redirects www and reserve domains to leontieva.media", async () => {
   assert.equal(response.status, 307);
   assert.equal(response.headers.get("location"), "https://leontieva.media/");
 });
+
+test("discovery includes only canonical, indexable pages and the exhibition route", async () => {
+  const read = p => readFile(new URL("../" + p, import.meta.url), "utf8");
+  const map = await read("sitemap.xml");
+  const urls = Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.equal(urls.length, 5);
+  for (const path of ["", "interview/", "strategy/", "support/", "practice/editorial-case/", "card/"]) {
+    const html = await read(path + "index.html");
+    const url = "https://leontieva.media/" + path;
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+    assert.equal(urls.includes(url), !html.includes("noindex"));
+  }
+  assert.ok((await read("robots.txt")).includes("Sitemap: https://leontieva.media/sitemap.xml"));
+  assert.ok((await read("index.html")).includes('href="/interview/#expo"'));
+  const interview = await read("interview/index.html");
+  assert.ok(interview.includes('id="expo"'));
+  assert.ok(interview.includes('data-format="Интервью перед выставкой"'));
+});

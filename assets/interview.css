@@ -1,0 +1,11 @@
+.entry-page .entry-hero-copy h1{font-size:clamp(40px,5.4vw,80px);line-height:1.02;letter-spacing:-.045em}
+.entry-page .expo-story{background:#faf7f1;color:#101f34;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(30px,6vw,100px);padding:clamp(54px,7vw,116px) var(--gutter)}
+.expo-story .expo-kicker{font:600 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:#785229;margin:0 0 18px}
+.expo-story h2{font:normal clamp(38px,4.5vw,76px)/1.06 var(--display);letter-spacing:-.036em;margin:0;text-wrap:balance}
+.expo-story h2 em{color:#774333}
+.expo-story p:not(.expo-kicker){font:400 clamp(16px,1.22vw,20px)/1.58 Arial,sans-serif;max-width:48ch;margin:22px 0;color:#414a54}
+.expo-story .expo-quote{padding:clamp(26px,3.45vw,56px);background:#f3ecdf;border-radius:50px 12px;border:1px solid #d9c5a7}
+.expo-story blockquote{font:italic clamp(25px,2.52vw,44px)/1.16 var(--display);letter-spacing:-.021em;text-wrap:pretty;margin:0;color:#172c40}
+.expo-story a{font:600 15px/1.4 Arial,sans-serif;padding:10px 0;color:#18334d;display:inline-flex;align-items:center;gap:.65em;border-bottom:1px solid #ac8751;text-decoration:none}
+.expo-story a:hover,.expo-story a:focus-visible{color:#78412d;border-color:currentColor}
+@media(max-width:850px){.entry-page .expo-story{grid-template-columns:1fr;gap:32px}.entry-page .entry-hero-copy h1{font-size:clamp(34px,10.5vw,60px)}.expo-story .expo-quote{border-radius:32px 10px;padding:26px 20px}.expo-story p:not(.expo-kicker){margin:16px 0}.expo-story h2{font-size:clamp(33px,8vw,52px)}}
