@@ -1,0 +1,50 @@
+/* Normal document flow keeps the card, audio controls and contact form reachable. */
+#lm-statistics {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #f6f2eb;
+  color: #542330;
+  border-top: 1px solid #54233024;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  color-scheme: light;
+}
+#lm-statistics details { max-width: 900px; margin: 0 auto; }
+#lm-statistics summary {
+  cursor: pointer;
+  padding: 11px 0;
+  width: fit-content;
+  margin: 0 auto;
+  text-align: center;
+  font-weight: 500;
+  line-height: 22px;
+}
+#lm-statistics details[open] summary { margin: 0; }
+#lm-statistics .lm-stat-panel,
+#lm-statistics .lm-stat-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#lm-statistics .lm-stat-panel { padding: 0 0 6px; gap: 16px 32px; }
+#lm-statistics p { flex: 2 1 430px; color: #513c43; margin: 0; font: inherit; text-align: left; }
+#lm-statistics .lm-stat-actions { flex: 1 1 270px; }
+#lm-statistics button {
+  appearance: none;
+  flex: 1 1 118px;
+  min-height: 44px;
+  padding: 9px 12px;
+  margin: 0;
+  border: 1px solid #895d68;
+  border-radius: 24px;
+  cursor: pointer;
+  background: transparent;
+  color: #542330;
+  font: inherit;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+}
+#lm-statistics button:hover { color: #fffaf3; background: #542330; }
+#lm-statistics :focus-visible { outline: 2px solid #542330; outline-offset: 3px; }
+@media print { #lm-statistics { display: none; } }

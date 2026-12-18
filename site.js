@@ -25,6 +25,12 @@
   external.rel = 'noopener noreferrer';
   external.textContent = 'Открыть форму отдельно ↗';
   scrollArea.before(external);
+  const dataNote = document.querySelector('#contact .request-data');
+  if (dataNote) {
+    const notice = dataNote.cloneNode(true);
+    notice.open = false;
+    scrollArea.prepend(notice);
+  }
   const frame = document.createElement('iframe');
   frame.title = 'Заявка на обсуждение проекта — LEONTIEVA MEDIA';
   frame.className = 'request-frame';
@@ -96,7 +102,7 @@
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(); });
   dialog.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const controls = [...dialog.querySelectorAll('button:not([disabled]), a[href], iframe, input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]')].filter(el => el.getClientRects().length);
+    const controls = [...dialog.querySelectorAll('button:not([disabled]), summary, a[href], iframe, input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]')].filter(el => el.getClientRects().length);
     const first = controls[0];
     const last = controls[controls.length - 1];
     const active = document.activeElement;

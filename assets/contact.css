@@ -93,3 +93,17 @@ body .contact-dialog::backdrop {background:#07172788;backdrop-filter:blur(6px)}
   .contact-dialog .request-scroll {overflow:visible}
 }
 @media(prefers-reduced-motion:reduce){.contact-channels>a {transition:none}}
+
+#contact details.request-data, .contact-dialog details.request-data {
+  font: 14px/1.5 Arial,sans-serif; color: #435161;
+}
+#contact details.request-data { margin-top:12px }
+.contact-dialog details.request-data { margin:0 20px 6px }
+#contact .request-data summary, .contact-dialog .request-data summary {
+  cursor: pointer; padding: 5px 0; width: fit-content; text-decoration: underline; text-underline-offset: 3px;
+}
+#contact .request-data p, .contact-dialog .request-data p {
+  margin:6px 0 12px; color:inherit; font:inherit; text-wrap:pretty
+}
+.request-data a { color:inherit; text-decoration:underline; overflow-wrap:anywhere }
+@media(max-width:520px){.contact-dialog details.request-data {margin-inline:16px}}
