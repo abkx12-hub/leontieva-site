@@ -9,7 +9,7 @@
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav?.classList.contains('is-open')) { closeMenu(); toggle?.focus(); } });
   document.addEventListener('click', event => { if (!event.target.closest('.site-header')) closeMenu(); });
-  const form = document.querySelector('form[data-lead-form]');
+  const form = document.querySelector('[data-lead-form]');
   if (!form) return;
   const dialog = document.createElement('dialog');
   dialog.className = 'contact-dialog';
@@ -19,7 +19,36 @@
   document.body.append(dialog);
   const scrollArea = dialog.querySelector('.request-scroll');
   const title = dialog.querySelector('#request-title');
-  const topic = form.elements.namedItem('done');
+  const external = document.createElement('a');
+  external.className = 'request-external';
+  external.target = '_blank';
+  external.rel = 'noopener noreferrer';
+  external.textContent = 'Открыть форму отдельно ↗';
+  scrollArea.before(external);
+  const frame = document.createElement('iframe');
+  frame.title = 'Заявка на обсуждение проекта — LEONTIEVA MEDIA';
+  frame.className = 'request-frame';
+  frame.referrerPolicy = 'no-referrer';
+  frame.width = '100%';
+  frame.height = '780';
+  function loadRequest(url) {
+    external.href = url.href;
+    url.searchParams.set('iframe', '1');
+    url.searchParams.set('theme', 'light');
+    if (!frame.isConnected) {
+      // Yandex's embed helper sizes this single frame, only after the visitor asks.
+      const resize = document.createElement('script');
+      resize.src = 'https://forms.yandex.ru/_static/embed.js';
+      resize.referrerPolicy = 'no-referrer';
+      document.head.append(resize);
+      frame.name = 'ya-form-' + url.pathname.split('/').filter(Boolean).pop();
+      frame.src = url.href;
+      scrollArea.append(frame);
+    } else if (frame.src !== url.href) {
+      frame.height = '780';
+      frame.src = url.href;
+    }
+  }
   const topics = {
     'Участие на ТВ': 'Обсудить эфир',
     'Видеоинтервью': 'Обсудить интервью',
@@ -27,23 +56,13 @@
     'Коммуникации проекта': 'Обсудить проект',
     'Репутация и публичность': 'Обсудить стратегию'
   };
-  function setTopic(value) {
-    if (topic.value === value) return;
-    topic.value = value;
-    form.classList.remove('is-reviewing');
-    form.querySelector('.draft-preview')?.remove();
-  }
   let opener;
-  let placeholder;
   let originalScroll = 0;
   let closeTimer;
   const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('effects-off');
   function finishClose() {
     clearTimeout(closeTimer);
     dialog.close();
-    placeholder?.replaceWith(form);
-    placeholder = null;
-    setTopic('');
     document.documentElement.classList.remove('contact-modal-open');
     dialog.classList.remove('is-closing');
     window.scrollTo({ top: originalScroll, behavior: 'instant' });
@@ -57,25 +76,19 @@
       closeTimer = setTimeout(finishClose, 180);
     }
   }
-  document.querySelectorAll('a[href="#contact"]').forEach(link => link.addEventListener('click', event => {
+  document.querySelectorAll('a[href="#contact"], a[data-lead-form]').forEach(link => link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const format = link.dataset.format || '';
-    setTopic(format);
-    // Native anchors remain the fallback when the browser lacks modal dialogs.
-    if (typeof dialog.showModal !== 'function') return;
+    if (typeof dialog.showModal !== 'function' || !form.requestURL) return;
     event.preventDefault();
     if (dialog.open) return;
     closeMenu();
     opener = link;
     originalScroll = window.scrollY;
     title.textContent = link.dataset.title || topics[format] || document.getElementById('contact-title').textContent;
-    placeholder = document.createElement('div');
-    placeholder.setAttribute('aria-hidden', 'true');
-    placeholder.style.height = form.getBoundingClientRect().height + 'px';
-    form.before(placeholder);
-    form.classList.remove('reveal-pending');
-    scrollArea.append(form);
     document.documentElement.classList.add('contact-modal-open');
     dialog.showModal();
+    loadRequest(form.requestURL(format));
     scrollArea.scrollTop = 0;
     title.focus({ preventScroll: true });
   }));
@@ -83,7 +96,7 @@
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(); });
   dialog.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const controls = [...dialog.querySelectorAll('button:not([disabled]), a[href], input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]')].filter(el => el.getClientRects().length);
+    const controls = [...dialog.querySelectorAll('button:not([disabled]), a[href], iframe, input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]')].filter(el => el.getClientRects().length);
     const first = controls[0];
     const last = controls[controls.length - 1];
     const active = document.activeElement;

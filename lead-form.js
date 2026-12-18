@@ -1,80 +1,96 @@
 (() => {
   const email = "pr@leontieva-media.ru";
-  const params = new URLSearchParams(window.location.search);
-  const campaign = ["source", "utm_source", "utm_medium", "utm_campaign"].map((key) => params.get(key)).filter(Boolean);
-
-  document.querySelectorAll("form[data-lead-form]").forEach((form) => {
-    const source = campaign.length ? campaign.join(" · ") : form.dataset.source || "site";
-    const sourceField = form.querySelector('input[name="source"]');
-    if (sourceField) sourceField.value = source;
-    function edit() {
-      form.classList.remove('is-reviewing');
-      form.querySelector('.draft-preview')?.remove();
+  // Read only short campaign tags. Visitor answers stay inside Yandex Forms.
+  // Never copy a full URL, search query, click identifier or form data to storage.
+  const pageNames = {
+    '/': 'Главная', '/card/': 'Визитка Елены', '/interview/': 'ТВ и интервью',
+    '/support/': 'Дополнительные услуги', '/strategy/': 'Стратегия',
+    '/practice/editorial-case/': 'История об интервью'
+  };
+  const path = window.location.pathname.replace(/index\.html$/, '');
+  const page = pageNames[path] || 'LEONTIEVA MEDIA';
+  const key = 'lm.visit.v1';
+  const keys = ['source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  function campaign(search) {
+    const params = new URLSearchParams(search);
+    const result = new URLSearchParams();
+    for (const name of keys) {
+      const value = params.get(name) || '';
+      if (/^[\p{L}\p{N}_. -]{1,64}$/u.test(value) && !/^(?:\d[ .-]*){10,}$/.test(value)) {
+        if (value.trim()) result.set(name, value.trim());
+      }
     }
-    form.addEventListener('input', (event) => {
-      event.target.setCustomValidity('');
-      edit();
-    });
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      for (const field of form.querySelectorAll('[required]')) {
-        field.setCustomValidity(field.value.trim() ? '' : 'Заполните это поле.');
-      }
-      if (!form.reportValidity()) return;
-      const read = key => String(data.get(key) || '').trim();
-      const name = read('name');
-      const topic = read('done') || ({
-        'landing-interview': 'ТВ и интервью',
-        'landing-strategy': 'Стратегия',
-        'landing-support': 'Дополнительные услуги'
-      })[form.dataset.source] || '';
-      const request = read('task');
-      const subject = [topic || 'Обсудить проект', name].join(' — ');
-      const body = [
-        'Елена, здравствуйте!',
-        request || (topic ? 'Свяжитесь со мной, пожалуйста.' : 'Хочу обсудить проект. Свяжитесь со мной, пожалуйста.'),
-        name + '\n' + read('contact')
-      ].join('\n\n');
-      let preview = form.querySelector('.draft-preview');
-      if (!preview) {
-        preview = document.createElement('div');
-        preview.className = 'draft-preview';
-        preview.setAttribute('role', 'region');
-        preview.setAttribute('aria-label', 'Предварительный просмотр письма');
-        preview.setAttribute('aria-live', 'polite');
-        preview.innerHTML = '<h3 tabindex="-1">Черновик письма</h3><pre></pre><a class="button button-email" data-open-draft>Открыть в почте <span aria-hidden="true">↗</span></a><div class="draft-links"><button class="edit-draft" type="button">Изменить</button><button class="copy-draft" type="button">Скопировать текст</button></div><p class="copy-status" role="status"></p>';
-        preview.querySelector('.edit-draft').addEventListener('click', () => {
-          edit();
-          form.querySelector('[name="name"]').focus();
-        });
-        form.append(preview);
-        preview.querySelector('[data-open-draft]').addEventListener('click', () => {
-          window.dispatchEvent(new CustomEvent('leontieva:contact-intent', { detail: { type: 'email_draft', source, received: false } }));
-        });
-        preview.querySelector('.copy-draft').addEventListener('click', async () => {
-          const status = preview.querySelector('.copy-status');
-          try {
-            await navigator.clipboard.writeText(preview.querySelector('pre').textContent);
-            status.textContent = 'Текст скопирован. Получатель: ' + email;
-          } catch {
-            status.textContent = 'Выделите текст письма выше и скопируйте его вручную. Получатель: ' + email;
-          }
-        });
-      }
-      preview.querySelector('pre').textContent = `Кому: ${email}\nТема: ${subject}\n\n${body}`;
-      preview.querySelector('[data-open-draft]').href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      form.classList.add('is-reviewing');
-      preview.querySelector('h3').focus({ preventScroll: true });
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('effects-off') ? 'instant' : 'smooth';
-      const panel = form.closest('.request-scroll');
-      if (panel) panel.scrollTo({ top: preview.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 20, behavior });
-      else preview.scrollIntoView({ behavior, block: 'center' });
-    });
-    form.hidden = false;
-  });
+    if (!result.toString() && params.get('wish') === 'new-year') result.set('source', 'new-year');
+    return result;
+  }
 
-  document.querySelectorAll('[data-contact-action="email"]').forEach((link) => link.addEventListener("click", () => {
-    window.dispatchEvent(new CustomEvent("leontieva:contact-intent", { detail: { type: "email_link", received: false, source: campaign.join(" · ") || "site" } }));
-  }));
+  function visitSource() {
+    let tags = campaign(window.location.search);
+    let ref = null;
+    try { if (document.referrer) ref = new URL(document.referrer); } catch { /* No referrer information. */ }
+    const internal = ref && ref.origin === window.location.origin;
+    // Recognise only a few public sources. Never send the referrer URL.
+    if (internal && !tags.toString()) tags = campaign(ref.search);
+    if (ref && !internal && !tags.toString()) {
+      const host = ref.hostname.replace(/^www\./, '');
+      if (['yandex.ru', 'ya.ru', 'google.ru', 'google.com', 'vk.com', 't.me', 'leontev.pro', 'avito.ru'].includes(host)) {
+        tags.set('source', host);
+      }
+    }
+    // Keep only non-personal tags across internal navigation in this tab.
+    const now = Date.now();
+    const fromCard = internal && ref.pathname === '/card/' && tags.get('source') === 'card';
+    if (fromCard) {
+      const original = campaign(ref.search);
+      for (const [name, value] of original) if (name !== 'source' && !tags.has(name)) tags.set(name, value);
+    }
+    try {
+      const store = window.sessionStorage;
+      if (!tags.toString() && (internal || window.performance?.getEntriesByType?.('navigation')[0]?.type === 'reload')) {
+        const saved = JSON.parse(store.getItem(key) || 'null');
+        if (saved && saved.until > now) tags = campaign(saved.tags);
+      }
+      if (!tags.toString() && path === '/card/') tags.set('source', 'card');
+      if (tags.toString()) store.setItem(key, JSON.stringify({tags: tags.toString(), until: now + 1800000}));
+      else store.removeItem(key);
+    } catch { /* Private browsing can disable storage. Current URL tags still work. */ }
+    const codes = Array.from(tags, ([name, value]) => name + '=' + value);
+    if (tags.get('source') === 'card') codes.unshift('визитка Елены');
+    if (tags.get('source') === 'new-year') codes.unshift('новогодняя открытка');
+    return codes.join(' · ') || (path === '/card/' ? 'визитка Елены' : 'не определён');
+  }
+  const source = visitSource();
+  const entry = document.querySelector('[data-lead-form]');
+  if (entry) {
+    const endpoint = new URL(entry.href);
+    entry.requestURL = topic => {
+      const url = new URL(endpoint.href);
+      url.searchParams.set('lm_source', [source, page, topic || entry.dataset.topic || 'Обсудить проект'].join(' · '));
+      return url;
+    };
+    entry.href = entry.requestURL().href;
+  }
+  const attribution = 'Источник: ' + source + '\nРаздел: ' + page;
+  const mailto = (subject, body) => 'mailto:' + email + '?subject=' +
+    encodeURIComponent(subject.replace(/[\r\n]+/g, ' ')) + '&body=' + encodeURIComponent(body);
+
+  // An intent tells us what was clicked, never that a message arrived.
+  function intent(type) {
+    window.dispatchEvent(new CustomEvent('leontieva:contact-intent', {
+      detail: { type, source, page, received: false }
+    }));
+  }
+  document.querySelectorAll('.contact-channels a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    let type;
+    if (href === 'mailto:' + email) {
+      type = 'email_link';
+      link.href = mailto('Обращение с сайта LEONTIEVA MEDIA', 'Елена, здравствуйте!\n\n\n' + attribution);
+    } else if (href === 'https://t.me/leontevalena') {
+      type = 'telegram_click';
+    } else if (href.startsWith('tel:')) {
+      type = 'phone_click';
+    } else return;
+    link.addEventListener('click', () => intent(type));
+  });
 })();

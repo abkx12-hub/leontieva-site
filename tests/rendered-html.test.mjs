@@ -62,83 +62,76 @@ test("includes the required brand assets", async () => {
   ]);
 });
 
-test("ships the ready TV and published interview offers in the GitHub Pages shell", async () => {
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const formURL = "https://forms.yandex.ru/u/6b25859aaeb35298edeabfe1";
+const channels = ["https://t.me/leontevalena", "mailto:pr@leontieva-media.ru", "tel:+79689103319"];
 
-  assert.match(html, /elena-hero-v4\.jpg/);
-  assert.match(html, /elena-about-v3\.jpg/);
-  assert.doesNotMatch(html, /elena-hero-v3\.jpg/);
-  assert.match(html, /Попасть на ТВ/);
-  assert.match(html, /Видеоинтервью для эксперта/);
-  assert.match(html, /опубликованное интервью и ссылка/);
-  assert.match(html, /по запросу: после выбора площадки/);
-  assert.match(html, /необходимой подготовкой и координацией/);
-  assert.match(html, /\/assets\/leontieva-media-formats\.pdf/);
-  assert.match(html, /\/assets\/leontieva-media-services\.pdf/);
-  assert.match(html, /data-lead-form/);
-  assert.doesNotMatch(html, /preview-note|noindex|20 минут|Публичная траектория/);
-  await Promise.all([
-    access(new URL("../elena-hero-v4.jpg", import.meta.url)),
-    access(new URL("../elena-production-v4.jpg", import.meta.url)),
-  ]);
-});
-
-test("ships matching service pages without mandatory diagnosis or invented prices", async () => {
-  const [strategy, interview, support] = await Promise.all([
-    readFile(new URL("../strategy/index.html", import.meta.url), "utf8"),
-    readFile(new URL("../interview/index.html", import.meta.url), "utf8"),
-    readFile(new URL("../support/index.html", import.meta.url), "utf8"),
-  ]);
-
-  assert.match(strategy, /Стратегия по запросу/);
-  assert.match(interview, /Попасть на ТВ/);
-  assert.match(interview, /опубликованное интервью и ссылка/);
-  assert.match(interview, /elena-production-v4\.jpg/);
-  assert.match(support, /Необходимая подготовка и координация входят/);
-  for (const html of [strategy, interview, support]) {
-    assert.match(html, /data-lead-form/);
-    assert.match(html, /Открыть письмо/);
-    assert.match(html, /Сайт сам сообщение не отправляет/);
-    assert.match(html, /mailto:pr@leontieva-media\.ru/);
-    assert.doesNotMatch(html, /20 минут|квалификаци|noindex|preview-note|30\s?000|за неделю/);
-    assert.doesNotMatch(html, /Алёна Оленева|Буланова|закупочн/i);
+test("publishes the current offers and a usable form link on all four static pages", async () => {
+  for (const [path, offer] of [
+    ["", /Публичность компаний и первых лиц/],
+    ["interview/", /опубликованное интервью и ссылка/],
+    ["strategy/", /Публичность в неопределённости/],
+    ["support/", /Основной заказ и дополнительные услуги/],
+  ]) {
+    const html = await readFile(new URL("../" + path + "index.html", import.meta.url), "utf8");
+    assert.match(html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " "), offer);
+    assert.match(html, /<script\b[^>]*src="\/site\.js\b/);
+    assert.match(html, /<script\b[^>]*src="\/lead-form\.js\b/);
+    const contact = html.match(/<section\b[^>]*id="contact"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+    const anchor = contact.match(/<a\b[^>]*\bdata-lead-form\b[^>]*>/g) ?? [];
+    assert.equal(anchor.length, 1, path);
+    const fallback = new URL(anchor[0].match(/href="([^"]+)"/)[1]);
+    assert.equal(fallback.origin + fallback.pathname, formURL);
+    const topic = anchor[0].match(/data-topic="([^"]+)"/)[1];
+    assert.ok(fallback.searchParams.get("lm_source")?.includes(topic));
+    assert.doesNotMatch(contact, /<form\b|Подготовить письмо/);
+    for (const href of channels) assert.ok(contact.includes('href="' + href + '"'));
   }
 });
 
-test("prepares a mailto draft with the chosen format and does not mark a lead as received", async () => {
+async function visit(query) {
   const script = await readFile(new URL("../lead-form.js", import.meta.url), "utf8");
-  const fields = { name: "Анна", company: "Архитектура", task: "О ремонте", done: "Видеоинтервью, бюджет обсудим", deadline: "", contact: "anna@example.com" };
-  const handlers = {};
-  const sourceField = { value: "" };
-  const form = {
-    dataset: { source: "landing-interview" },
-    querySelector: () => sourceField,
-    addEventListener: (type, fn) => { handlers[type] = fn; },
-  };
   const events = [];
-  const location = { search: "?source=avito", href: "" };
-  const sandbox = {
-    URLSearchParams,
-    FormData: class { get(key) { return fields[key] ?? ""; } },
-    CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
-    document: { querySelectorAll: (selector) => selector.startsWith("form") ? [form] : [] },
-    window: { location, dispatchEvent: (event) => events.push(event) },
-  };
-  vm.runInNewContext(script, sandbox);
-  let prevented = false;
-  handlers.submit({ preventDefault() { prevented = true; } });
-  assert.equal(prevented, true);
-  assert.equal(sourceField.value, "avito");
-  const draft = new URL(location.href);
-  assert.equal(draft.protocol, "mailto:");
-  assert.equal(draft.pathname, "pr@leontieva-media.ru");
-  assert.match(draft.searchParams.get("body"), /Формат \/ бюджет: Видеоинтервью, бюджет обсудим/);
-  assert.match(draft.searchParams.get("body"), /Тема \/ запрос: О ремонте/);
-  assert.doesNotMatch(draft.searchParams.get("body"), /Что уже сделано/);
-  assert.equal(events.length, 1);
-  assert.equal(events[0].type, "leontieva:contact-intent");
-  assert.equal(events[0].detail.type, "email_draft");
-  assert.equal(events[0].detail.received, false);
+  const anchor = href => ({
+    href, dataset: {}, getAttribute(name) { return this[name]; },
+    addEventListener(type, fn) { this[type] = fn; },
+  });
+  const link = anchor(formURL + "?lm_source=fallback"), icons = channels.map(anchor);
+  link.dataset.topic = "Обсудить проект";
+  const location = new URL("https://leontieva.media/?" + query);
+  vm.runInNewContext(script, {
+    URL, URLSearchParams,
+    CustomEvent: class { constructor(type, { detail }) { this.type = type; this.detail = detail; } },
+    document: {
+      querySelectorAll: selector => selector === ".contact-channels a[href]" ? icons : [],
+      querySelector: selector => selector === "[data-lead-form]" ? link : null,
+    },
+    window: { location, dispatchEvent: event => events.push(event) },
+  });
+  return { link, icons, events };
+}
+
+test("passes only campaign, page and topic to the application form", async () => {
+  const { link } = await visit("source=test&token=secret&utm_medium=bad%0Avalue");
+  const url = new URL(link.href);
+  assert.equal(url.origin + url.pathname, formURL);
+  assert.deepEqual([...url.searchParams], [["lm_source", "source=test · Главная · Обсудить проект"]]);
+  const topic = new URL(link.requestURL("Участие на ТВ"));
+  assert.equal(topic.searchParams.get("lm_source"), "source=test · Главная · Участие на ТВ");
+  const campaign = await visit("utm_source=press&utm_medium=print&utm_campaign=expo");
+  assert.match(new URL(campaign.link.href).searchParams.get("lm_source"), /press.*print.*expo/);
+});
+
+test("clicks on Telegram, email and phone are intents, never received messages", async () => {
+  const { icons, events } = await visit("source=test");
+  assert.equal(events.length, 0);
+  assert.match(new URL(icons[1].href).searchParams.get("body"), /Источник: source=test/);
+  for (const icon of icons) icon.click();
+  assert.deepEqual(events.map(e => e.detail.type), ["telegram_click", "email_link", "phone_click"]);
+  for (const event of events) {
+    assert.equal(event.type, "leontieva:contact-intent");
+    assert.equal(event.detail.source, "source=test");
+    assert.equal(event.detail.received, false);
+  }
 });
 
 test("serves the active apex domain without redirecting it", async () => {
