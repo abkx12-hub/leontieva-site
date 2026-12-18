@@ -82,8 +82,23 @@
       closeTimer = setTimeout(finishClose, 180);
     }
   }
-  document.querySelectorAll('a[href="#contact"], a[data-lead-form]').forEach(link => link.addEventListener('click', event => {
+  // A cross-origin form may clip its consent text on narrow screens. Preserve
+  // the native link so browser Back, open-in-new-tab and no-referrer still work.
+  const narrow = matchMedia('(max-width: 520px)');
+  const entries = document.querySelectorAll('a[href="#contact"], a[data-lead-form]');
+  function setFormRoutes() {
+    entries.forEach(link => {
+      if (!link.dataset.format || !form.requestURL) return;
+      link.href = narrow.matches ? form.requestURL(link.dataset.format).href : '#contact';
+      link.referrerPolicy = 'no-referrer';
+    });
+  }
+  if (form.requestURL) setFormRoutes();
+  else document.addEventListener('DOMContentLoaded', setFormRoutes, { once: true });
+  narrow.addEventListener?.('change', setFormRoutes);
+  entries.forEach(link => link.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (narrow.matches) { closeMenu(); return; }
     const format = link.dataset.format || '';
     if (typeof dialog.showModal !== 'function' || !form.requestURL) return;
     event.preventDefault();

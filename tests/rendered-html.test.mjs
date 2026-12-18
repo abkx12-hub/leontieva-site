@@ -180,3 +180,33 @@ test("discovery includes only canonical, indexable pages and the exhibition rout
   assert.ok(interview.includes('id="expo"'));
   assert.ok(interview.includes('data-format="Интервью перед выставкой"'));
 });
+
+test("narrow screens open full-width forms with the correct topic and leave contact links intact", async () => {
+  const script = await readFile(new URL("../site.js", import.meta.url), "utf8");
+  const handlers = [];
+  const link = (format = "") => ({ dataset: { format }, href: "#contact",
+    addEventListener(type, fn) { if(type === "click") handlers.push(fn); }
+  });
+  const topic = "Интервью перед выставкой";
+  const expo = link(topic), general = link(), form = link();
+  form.requestURL = title => new URL("https://forms.yandex.ru/u/123?lm_source=" + encodeURIComponent("source=card · " + title));
+  form.href = form.requestURL("Обсудить проект").href;
+  const buildURL = form.requestURL;
+  delete form.requestURL;
+  const stub = { classList:{remove(){}}, setAttribute(){}, addEventListener(type,fn){if(type==='DOMContentLoaded') this.ready=fn}, append(){}, prepend(){}, before(){},
+    cloneNode(){return stub}, querySelector(s){return s === "[data-lead-form]" ? form : stub},
+    querySelectorAll(){return [expo,general,form]}, createElement(){return stub} };
+  stub.body = stub;
+  const narrow = { matches: true, addEventListener(t,fn){this.changed = fn} };
+  vm.runInNewContext(script, { document: stub, matchMedia: () => narrow });
+  form.requestURL=buildURL;
+  stub.ready();
+  assert.equal(new URL(expo.href).searchParams.get('lm_source'), "source=card · " + topic);
+  assert.equal(expo.referrerPolicy, 'no-referrer');
+  assert.equal(general.href, '#contact');
+  assert.equal(new URL(form.href).hostname, 'forms.yandex.ru');
+  for (const handler of handlers) handler({preventDefault(){assert.fail("Blocked a mobile link")}});
+  narrow.matches=false;
+  narrow.changed();
+  assert.equal(expo.href,'#contact');
+});
