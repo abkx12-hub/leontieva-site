@@ -1,0 +1,89 @@
+/* One film per page. The companion link moves directly below the player on phones. */
+.pair header{display:grid;grid-template-columns:1fr auto 1fr}
+.pair header>*:last-child{justify-self:end}
+.pair .brand{justify-self:start}
+.story{margin:0;text-align:center;font:normal clamp(17px,1.56vw,23px)/1.3 var(--display)}
+.story em{display:inline-block;color:var(--gold)}
+.home{color:var(--gold);font-size:15px;text-decoration:none;padding:9px 0}
+.home span{margin-left:4px}
+.home:hover{text-decoration:underline}
+.pair main{
+ display:grid;grid-template-areas:"film title" "film other" "film contact";
+ grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;
+ align-content:center;row-gap:clamp(17px,2.9vh,32px);padding-block:clamp(28px,4.2vh,56px)
+}
+.pair .film{grid-area:film}
+.pair .message{grid-area:title;align-self:end}
+.pair .year{margin-bottom:clamp(14px,2.2vh,23px)}
+.pair h1{font-size:clamp(48px,min(6.6vw,10.3vh),97px)}
+.pair .intro{margin:clamp(12px,2.1vh,23px) 0 0;max-width:39ch}
+.pair .contact{grid-area:contact;align-self:start}
+.pair .signature{font-size:clamp(23px,2vw,29px)}
+.pair .signature small{margin-top:3px}
+.pair .reply{padding-top:0;border:0;margin-top:clamp(12px,2vh,22px)}
+.pair .reply p{font-size:clamp(20px,1.82vw,25px);margin-bottom:13px}
+.other-card{
+ grid-area:other;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+ gap:clamp(12px,1.5vw,24px);text-align:left;text-decoration:none;min-height:84px;
+ color:var(--paper);border-block:1px solid var(--line);padding:11px 8px 11px 0
+}
+.other-card img{display:block;width:clamp(62px,8.5vh,80px);height:clamp(62px,8.5vh,80px);object-fit:cover;object-position:50% 95%;border-radius:8px;outline:1px solid var(--line)}
+.call .other-card img{object-position:center 8%}
+.other-card small{display:block;font:500 11px/1.35 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.other-card small b{margin-inline:3px}
+.other-card strong{display:block;font:400 clamp(22px,2vw,30px)/1.13 var(--display);margin-top:6px}
+.other-card svg{color:var(--gold);transition:transform .2s}
+.other-card:hover,.other-card:focus-visible{color:var(--gold);border-color:#e6c286aa}
+.other-card:hover svg{transform:translateX(4px)}
+.call .play{top:36.4%}
+.call .key{top:49%}
+@media(min-width:761px) and (max-width:960px){
+ .pair header{grid-template-columns:auto 1fr auto}
+ .pair h1{font-size:6.25vw}
+ .pair .intro{font-size:16px}
+ .pair .signature small{font-size:13px}
+ .other-card{gap:12px;padding-right:2px}
+ .other-card small{font-size:10px;letter-spacing:.09em}
+ .other-card strong{font-size:21px}
+ .other-card img{width:60px;height:60px}
+}
+@media(max-width:760px){
+ .pair header{display:flex;flex-wrap:wrap;gap:8px}
+ .pair .story{order:3;flex:0 0 100%;font-size:clamp(14px,4.02vw,19px);text-wrap:balance}
+ .home{font-size:14px}
+ .pair main{display:flex;flex-direction:column;gap:21px;padding-top:20px;max-width:430px}
+ .pair .film{width:min(100%,max(222px,calc((100svh - 255px)*.5625)),363px);order:0}
+ .other-card{order:1;width:100%;padding:10px 4px;gap:13px;min-height:auto}
+ .other-card img{width:56px;height:56px}
+ .other-card small{font-size:10px;letter-spacing:.09em}
+ .other-card strong{margin-top:5px;font-size:clamp(18px,4.94vw,23px);text-wrap:balance;letter-spacing:-.02em}
+ .other-card svg{width:20px}
+ .pair .message{order:2;align-self:center}
+ .pair .intro{margin:15px auto 0}
+ .pair h1{font-size:clamp(42px,11vw,59px)}
+ .pair .contact{order:3;align-self:center;text-align:center;width:100%}
+ .pair .signature{font-size:25px}
+ .pair .reply{border-top:1px solid var(--line);padding-top:21px;margin-top:22px}
+ .pair .reply p{font-size:22px;margin-bottom:16px}
+}
+@media(max-width:355px){
+ .pair .story{font-size:13px}
+ .pair .brand{font-size:16px}
+ .other-card{gap:9px;padding-inline:0}
+ .other-card small{font-size:9px;letter-spacing:.06em}
+ .other-card strong{font-size:18px}
+ .other-card img{width:46px;height:46px}
+ .pair .tg{margin-left:6px}
+}
+@media(max-width:760px) and (max-height:690px){
+ .pair header{padding:6px 0 8px;gap:4px}
+ .pair .story{font-size:clamp(13px,3.8vw,16px)}
+ .pair main{padding-top:16px;gap:17px}
+ .pair .film{width:min(100%,max(209px,calc((100svh - 203px)*.5625)))}
+ .other-card{padding-block:7px}
+ .pair .play{width:53px;outline-offset:4px}
+ .pair .key{font-size:12px;padding:7px 10px}
+ .call .play{top:36%}
+ .call .key{top:49.5%}
+}
+@media(prefers-reduced-motion:reduce){.other-card svg{transition:none}}
